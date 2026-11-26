@@ -1,0 +1,14 @@
+benchmark_id: python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input
+qualname: parse_input
+signature: 'parse_input(lines: List[str]) -> Tuple[int, int, str]'
+arg_types:
+  lines: List[str]
+return_type: Tuple[int, int, str]
+in_fragment: true
+provenance: restore-author-domain
+original_gold_sha256: fcaa6a5a541952e634ffc3d083cf5c4e79a50a24f79b62f100598a8e473c4172
+reference_pre:
+- Length(lines) > 0
+- ForAll([k], Implies(And(0 <= k, k < Length(lines)), Length(lines[k]) == Length(lines[0])))
+reference_post: And(ret[0] == Length(lines[0]), ret[1] == Length(lines), Length(ret[2]) == Length(lines[0])
+  * Length(lines))

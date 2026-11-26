@@ -1,0 +1,3211 @@
+{
+  "inputs": {
+    "archive": "docs/rq1/artifacts/dev-2026-11-22-vpn.tar.gz",
+    "archive_sha256": "1ba56e39431a62dfde4b3b5057ed6ebba5c47b65af6aadc1c19d43f2bb88f74c",
+    "dev_tasks": 10,
+    "candidate_slots": 100,
+    "distinct_task_and_candidate_formula_pairs": 27,
+    "gold": "original frozen DEV YAML files verified against the manifest",
+    "z3": "4.16.0.0",
+    "timeout_per_query_ms": 5000
+  },
+  "methods": {
+    "historical": "archived original oracle verdicts",
+    "direct": "domain and common-domain postcondition XOR with all conjuncts. The lexical check is diagnostic.",
+    "typed": "direct with fixed mixed tuple projections for parse_input",
+    "experimental": "typed plus independently discharged singleton CSV obligations",
+    "confirmed_treatment_pass_at_k": "confirmed equivalent slots on the same ten tasks"
+  },
+  "summary": {
+    "totals": {
+      "historical": {
+        "equivalent": 13,
+        "non_equivalent": 67,
+        "inconclusive": 10,
+        "unclassified": 10
+      },
+      "direct": {
+        "equivalent": 13,
+        "non_equivalent": 67,
+        "inconclusive": 10,
+        "unclassified": 10
+      },
+      "typed": {
+        "equivalent": 13,
+        "non_equivalent": 77,
+        "inconclusive": 10
+      },
+      "experimental": {
+        "equivalent": 13,
+        "non_equivalent": 87
+      }
+    },
+    "transitions_from_historical": {
+      "direct": {
+        "equivalent -> equivalent": 13,
+        "non_equivalent -> non_equivalent": 67,
+        "inconclusive -> inconclusive": 10,
+        "unclassified -> unclassified": 10
+      },
+      "typed": {
+        "equivalent -> equivalent": 13,
+        "non_equivalent -> non_equivalent": 67,
+        "inconclusive -> inconclusive": 10,
+        "unclassified -> non_equivalent": 10
+      },
+      "experimental": {
+        "equivalent -> equivalent": 13,
+        "non_equivalent -> non_equivalent": 67,
+        "inconclusive -> non_equivalent": 10,
+        "unclassified -> non_equivalent": 10
+      }
+    },
+    "per_task_channel": [
+      {
+        "task": "Entry.duration",
+        "channel": "code",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "Entry.duration",
+        "channel": "spec",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "average",
+        "channel": "code",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "average",
+        "channel": "spec",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "csv_first_column",
+        "channel": "code",
+        "baseline": {
+          "historical": "inconclusive",
+          "direct": "inconclusive",
+          "typed": "inconclusive",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "inconclusive": 4
+          },
+          "direct": {
+            "inconclusive": 4
+          },
+          "typed": {
+            "inconclusive": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "csv_first_column",
+        "channel": "spec",
+        "baseline": {
+          "historical": "inconclusive",
+          "direct": "inconclusive",
+          "typed": "inconclusive",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "inconclusive": 4
+          },
+          "direct": {
+            "inconclusive": 4
+          },
+          "typed": {
+            "inconclusive": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "determine_column",
+        "channel": "code",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "determine_column",
+        "channel": "spec",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "extract_expression",
+        "channel": "code",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "extract_expression",
+        "channel": "spec",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "next_departure",
+        "channel": "code",
+        "baseline": {
+          "historical": "equivalent",
+          "direct": "equivalent",
+          "typed": "equivalent",
+          "experimental": "equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 2,
+            "equivalent": 2
+          },
+          "direct": {
+            "non_equivalent": 2,
+            "equivalent": 2
+          },
+          "typed": {
+            "non_equivalent": 2,
+            "equivalent": 2
+          },
+          "experimental": {
+            "non_equivalent": 2,
+            "equivalent": 2
+          }
+        }
+      },
+      {
+        "task": "next_departure",
+        "channel": "spec",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "parse_input",
+        "channel": "code",
+        "baseline": {
+          "historical": "unclassified",
+          "direct": "unclassified",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "unclassified": 4
+          },
+          "direct": {
+            "unclassified": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "parse_input",
+        "channel": "spec",
+        "baseline": {
+          "historical": "unclassified",
+          "direct": "unclassified",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "unclassified": 4
+          },
+          "direct": {
+            "unclassified": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "solve",
+        "channel": "code",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "solve",
+        "channel": "spec",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "swap",
+        "channel": "code",
+        "baseline": {
+          "historical": "equivalent",
+          "direct": "equivalent",
+          "typed": "equivalent",
+          "experimental": "equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "equivalent": 4
+          },
+          "direct": {
+            "equivalent": 4
+          },
+          "typed": {
+            "equivalent": 4
+          },
+          "experimental": {
+            "equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "swap",
+        "channel": "spec",
+        "baseline": {
+          "historical": "equivalent",
+          "direct": "equivalent",
+          "typed": "equivalent",
+          "experimental": "equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "equivalent": 4
+          },
+          "direct": {
+            "equivalent": 4
+          },
+          "typed": {
+            "equivalent": 4
+          },
+          "experimental": {
+            "equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "zipped_pairs",
+        "channel": "code",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      },
+      {
+        "task": "zipped_pairs",
+        "channel": "spec",
+        "baseline": {
+          "historical": "non_equivalent",
+          "direct": "non_equivalent",
+          "typed": "non_equivalent",
+          "experimental": "non_equivalent"
+        },
+        "treatment": {
+          "historical": {
+            "non_equivalent": 4
+          },
+          "direct": {
+            "non_equivalent": 4
+          },
+          "typed": {
+            "non_equivalent": 4
+          },
+          "experimental": {
+            "non_equivalent": 4
+          }
+        }
+      }
+    ],
+    "confirmed_treatment_pass_at_k": {
+      "spec": {
+        "historical": {
+          "pass@1": 0.1,
+          "pass@2": 0.1,
+          "pass@4": 0.1
+        },
+        "direct": {
+          "pass@1": 0.1,
+          "pass@2": 0.1,
+          "pass@4": 0.1
+        },
+        "typed": {
+          "pass@1": 0.1,
+          "pass@2": 0.1,
+          "pass@4": 0.1
+        },
+        "experimental": {
+          "pass@1": 0.1,
+          "pass@2": 0.1,
+          "pass@4": 0.1
+        }
+      },
+      "code": {
+        "historical": {
+          "pass@1": 0.15,
+          "pass@2": 0.18333333333333335,
+          "pass@4": 0.2
+        },
+        "direct": {
+          "pass@1": 0.15,
+          "pass@2": 0.18333333333333335,
+          "pass@4": 0.2
+        },
+        "typed": {
+          "pass@1": 0.15,
+          "pass@2": 0.18333333333333335,
+          "pass@4": 0.2
+        },
+        "experimental": {
+          "pass@1": 0.15,
+          "pass@2": 0.18333333333333335,
+          "pass@4": 0.2
+        }
+      }
+    }
+  },
+  "parse_input_gold_self_check": {
+    "historical_checker": {
+      "equivalent": false,
+      "reason": "formula_parse_error: Non-sequence passed as a sequence",
+      "well_formedness": "ok",
+      "solver_status": null,
+      "candidate_parseable_with_native_guard": false
+    },
+    "typed_checker": {
+      "status": "equivalent",
+      "reason": "both_xor_unsat",
+      "lexical_diagnostic": "ok",
+      "checks": {
+        "pre_xor": {
+          "status": "unsat",
+          "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(assert\n (let (($x360 (and (> (seq.len lines) 0))))\n(xor $x360 $x360)))\n(check-sat)\n"
+        },
+        "post_xor_on_common_domain": {
+          "status": "unsat",
+          "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-datatypes ((ParseInputResult 0)) (((ParseInputResult (project0 Int) (project1 Int) (project2 String)))))\n(declare-fun lines () (Seq String))\n(declare-fun ret () ParseInputResult)\n(assert\n (let ((?x568 (project2 ret)))\n(let ((?x3528 (str.len ?x568)))\n(let ((?x60 (seq.len lines)))\n(let (($x500 (= (project1 ret) ?x60)))\n(let (($x64 (and (= (project0 ret) (str.len (seq.nth lines 0))) $x500 (= ?x3528 (* (str.len (seq.nth lines 0)) ?x60)))))\n(let (($x360 (and (> ?x60 0))))\n(and $x360 $x360 (xor $x64 $x64)))))))))\n(check-sat)\n"
+        }
+      }
+    }
+  },
+  "python_translation_controls": [
+    {
+      "name": "negative_modulus",
+      "formula": "x % y",
+      "smt": "(mod x y)",
+      "facts": [
+        "(= x 5)",
+        "(= y (- 3))"
+      ],
+      "python_value": -1,
+      "smt_agrees_with_python": {
+        "status": "unsat"
+      },
+      "smt_disagrees_with_python": {
+        "status": "sat"
+      },
+      "one_smt_model_value": "2",
+      "explanation": "SMT div/mod uses a nonnegative Euclidean remainder."
+    },
+    {
+      "name": "negative_floor_division",
+      "formula": "x // y",
+      "smt": "(div x y)",
+      "facts": [
+        "(= x 5)",
+        "(= y (- 3))"
+      ],
+      "python_value": -2,
+      "smt_agrees_with_python": {
+        "status": "unsat"
+      },
+      "smt_disagrees_with_python": {
+        "status": "sat"
+      },
+      "one_smt_model_value": "(- 1)",
+      "explanation": "SMT div rounds up for a negative divisor. Python // floors."
+    },
+    {
+      "name": "integer_true_division",
+      "formula": "x / y",
+      "smt": "(to_real (div x y))",
+      "facts": [
+        "(= x 3)",
+        "(= y 2)"
+      ],
+      "python_value": 1.5,
+      "smt_agrees_with_python": {
+        "status": "unsat"
+      },
+      "smt_disagrees_with_python": {
+        "status": "sat"
+      },
+      "one_smt_model_value": "1.0",
+      "explanation": "Z3Py uses integer div for / on two Int terms."
+    },
+    {
+      "name": "negative_sequence_index",
+      "formula": "xs[-1]",
+      "smt": "(seq.nth xs (- 1))",
+      "facts": [
+        "(= xs (seq.unit 7))"
+      ],
+      "python_value": 7,
+      "smt_agrees_with_python": {
+        "status": "sat"
+      },
+      "smt_disagrees_with_python": {
+        "status": "sat"
+      },
+      "one_smt_model_value": "0",
+      "explanation": "SMT seq.nth is underspecified outside its nonnegative range."
+    },
+    {
+      "name": "empty_digit_string",
+      "formula": "IsDigitString(s)",
+      "smt": "(str.in_re s (re.* (re.range \"0\" \"9\")))",
+      "facts": [
+        "(= s \"\")"
+      ],
+      "python_value": false,
+      "smt_agrees_with_python": {
+        "status": "unsat"
+      },
+      "smt_disagrees_with_python": {
+        "status": "sat"
+      },
+      "one_smt_model_value": "true",
+      "explanation": "The translated ASCII digit regex repeats zero or more times."
+    },
+    {
+      "name": "unicode_digit_string",
+      "formula": "IsDigitString(s)",
+      "smt": "(str.in_re s (re.* (re.range \"0\" \"9\")))",
+      "facts": [
+        "(= s \"\\u{b2}\")"
+      ],
+      "python_value": true,
+      "smt_agrees_with_python": {
+        "status": "unsat"
+      },
+      "smt_disagrees_with_python": {
+        "status": "sat"
+      },
+      "one_smt_model_value": "false",
+      "explanation": "The translated digit regex recognizes only ASCII 0 through 9."
+    },
+    {
+      "name": "none_is_not_empty_sequence",
+      "formula": "xs == None",
+      "smt": "(= (seq.len xs) 0)",
+      "facts": [
+        "(= xs (as seq.empty (Seq Int)))"
+      ],
+      "python_value": false,
+      "smt_agrees_with_python": {
+        "status": "unsat"
+      },
+      "smt_disagrees_with_python": {
+        "status": "sat"
+      },
+      "one_smt_model_value": "true",
+      "explanation": "The DSL lowers None to an empty sequence in this encoding."
+    },
+    {
+      "name": "unsupported_operation",
+      "native": {
+        "equivalent": false,
+        "reason": "formula_parse_error: name 'sum' is not defined",
+        "well_formedness": "ok",
+        "solver_status": null,
+        "candidate_parseable_with_native_guard": false
+      },
+      "independent_finite_instance": {
+        "status": "unsat"
+      },
+      "explanation": "The formula parser provides no general sum over a sequence."
+    },
+    {
+      "name": "modular_power_sort_error",
+      "native": {
+        "equivalent": false,
+        "reason": "formula_parse_error: Z3 integer expression expected",
+        "well_formedness": "ok",
+        "solver_status": null,
+        "candidate_parseable_with_native_guard": false
+      },
+      "python_value_at_2_3": 2,
+      "explanation": "The native symbolic power result has a sort incompatible with %."
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "comparison_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "task": "swap",
+      "channel": "code",
+      "arm": "baseline",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:treatment:1",
+      "comparison_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "task": "swap",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:treatment:2",
+      "comparison_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "task": "swap",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:treatment:3",
+      "comparison_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "task": "swap",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:treatment:4",
+      "comparison_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "task": "swap",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:spec:baseline:0",
+      "comparison_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "task": "swap",
+      "channel": "spec",
+      "arm": "baseline",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:spec:treatment:1",
+      "comparison_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "task": "swap",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:spec:treatment:2",
+      "comparison_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "task": "swap",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:spec:treatment:3",
+      "comparison_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "task": "swap",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:spec:treatment:4",
+      "comparison_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "task": "swap",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "comparison_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "task": "average",
+      "channel": "code",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:code:treatment:1",
+      "comparison_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "task": "average",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:code:treatment:2",
+      "comparison_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "task": "average",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:code:treatment:3",
+      "comparison_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "task": "average",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:code:treatment:4",
+      "comparison_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "task": "average",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:spec:baseline:0",
+      "comparison_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "task": "average",
+      "channel": "spec",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:spec:treatment:1",
+      "comparison_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "task": "average",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:spec:treatment:2",
+      "comparison_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "task": "average",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:spec:treatment:3",
+      "comparison_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "task": "average",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:spec:treatment:4",
+      "comparison_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "task": "average",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:baseline:0",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:baseline:0",
+      "task": "csv_first_column",
+      "channel": "code",
+      "arm": "baseline",
+      "historical": "inconclusive",
+      "historical_reason": "solver_unknown",
+      "direct": "inconclusive",
+      "typed": "inconclusive",
+      "experimental": "non_equivalent",
+      "experimental_reason": "singleton_csv_pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:treatment:1",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:baseline:0",
+      "task": "csv_first_column",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "inconclusive",
+      "historical_reason": "solver_unknown",
+      "direct": "inconclusive",
+      "typed": "inconclusive",
+      "experimental": "non_equivalent",
+      "experimental_reason": "singleton_csv_pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:treatment:2",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:baseline:0",
+      "task": "csv_first_column",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "inconclusive",
+      "historical_reason": "solver_unknown",
+      "direct": "inconclusive",
+      "typed": "inconclusive",
+      "experimental": "non_equivalent",
+      "experimental_reason": "singleton_csv_pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:treatment:3",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:baseline:0",
+      "task": "csv_first_column",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "inconclusive",
+      "historical_reason": "solver_unknown",
+      "direct": "inconclusive",
+      "typed": "inconclusive",
+      "experimental": "non_equivalent",
+      "experimental_reason": "singleton_csv_pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:treatment:4",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:baseline:0",
+      "task": "csv_first_column",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "inconclusive",
+      "historical_reason": "solver_unknown",
+      "direct": "inconclusive",
+      "typed": "inconclusive",
+      "experimental": "non_equivalent",
+      "experimental_reason": "singleton_csv_pre_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:baseline:0",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:baseline:0",
+      "task": "csv_first_column",
+      "channel": "spec",
+      "arm": "baseline",
+      "historical": "inconclusive",
+      "historical_reason": "solver_unknown",
+      "direct": "inconclusive",
+      "typed": "inconclusive",
+      "experimental": "non_equivalent",
+      "experimental_reason": "singleton_csv_post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:1",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:baseline:0",
+      "task": "csv_first_column",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "inconclusive",
+      "historical_reason": "solver_unknown",
+      "direct": "inconclusive",
+      "typed": "inconclusive",
+      "experimental": "non_equivalent",
+      "experimental_reason": "singleton_csv_post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:2",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:baseline:0",
+      "task": "csv_first_column",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "inconclusive",
+      "historical_reason": "solver_unknown",
+      "direct": "inconclusive",
+      "typed": "inconclusive",
+      "experimental": "non_equivalent",
+      "experimental_reason": "singleton_csv_post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:3",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:3",
+      "task": "csv_first_column",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "inconclusive",
+      "historical_reason": "solver_unknown",
+      "direct": "inconclusive",
+      "typed": "inconclusive",
+      "experimental": "non_equivalent",
+      "experimental_reason": "singleton_csv_post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:4",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:3",
+      "task": "csv_first_column",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "inconclusive",
+      "historical_reason": "solver_unknown",
+      "direct": "inconclusive",
+      "typed": "inconclusive",
+      "experimental": "non_equivalent",
+      "experimental_reason": "singleton_csv_post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:baseline:0",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:baseline:0",
+      "task": "zipped_pairs",
+      "channel": "code",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:treatment:1",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:baseline:0",
+      "task": "zipped_pairs",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:treatment:2",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:baseline:0",
+      "task": "zipped_pairs",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:treatment:3",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:baseline:0",
+      "task": "zipped_pairs",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:treatment:4",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:baseline:0",
+      "task": "zipped_pairs",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:baseline:0",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:baseline:0",
+      "task": "zipped_pairs",
+      "channel": "spec",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:1",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:1",
+      "task": "zipped_pairs",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:2",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:2",
+      "task": "zipped_pairs",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:3",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:3",
+      "task": "zipped_pairs",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:4",
+      "comparison_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:baseline:0",
+      "task": "zipped_pairs",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:baseline:0",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:baseline:0",
+      "task": "next_departure",
+      "channel": "code",
+      "arm": "baseline",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:1",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:1",
+      "task": "next_departure",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:2",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:2",
+      "task": "next_departure",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:3",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:baseline:0",
+      "task": "next_departure",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:4",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:baseline:0",
+      "task": "next_departure",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "equivalent",
+      "historical_reason": "equivalent_no_mismatch",
+      "direct": "equivalent",
+      "typed": "equivalent",
+      "experimental": "equivalent",
+      "experimental_reason": "both_xor_unsat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:baseline:0",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:baseline:0",
+      "task": "next_departure",
+      "channel": "spec",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:treatment:1",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:baseline:0",
+      "task": "next_departure",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:treatment:2",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:treatment:2",
+      "task": "next_departure",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:treatment:3",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:baseline:0",
+      "task": "next_departure",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:treatment:4",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:baseline:0",
+      "task": "next_departure",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:baseline:0",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:baseline:0",
+      "task": "extract_expression",
+      "channel": "code",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:1",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:baseline:0",
+      "task": "extract_expression",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:2",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:2",
+      "task": "extract_expression",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:3",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:3",
+      "task": "extract_expression",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:4",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:4",
+      "task": "extract_expression",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:spec:baseline:0",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:2",
+      "task": "extract_expression",
+      "channel": "spec",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:spec:treatment:1",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:2",
+      "task": "extract_expression",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:spec:treatment:2",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:2",
+      "task": "extract_expression",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:spec:treatment:3",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:2",
+      "task": "extract_expression",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:spec:treatment:4",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:2",
+      "task": "extract_expression",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "task": "parse_input",
+      "channel": "code",
+      "arm": "baseline",
+      "historical": "unclassified",
+      "historical_reason": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0: unclassified: {\"qualname\": \"parse_input\", \"gold_benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"in_fragment\": true, \"pre_exact\": false, \"post_exact\": false, \"contract_equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"pre_relation\": \"parse_error\", \"post_relation\": \"parse_error\", \"skipped\": false, \"skip_reason\": \"\", \"smt\": {\"benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"counterexample\": null, \"diagnostics\": null, \"well_formedness\": \"ok\"}}",
+      "direct": "unclassified",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:1",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "task": "parse_input",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "unclassified",
+      "historical_reason": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:1: unclassified: {\"qualname\": \"parse_input\", \"gold_benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"in_fragment\": true, \"pre_exact\": false, \"post_exact\": false, \"contract_equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"pre_relation\": \"parse_error\", \"post_relation\": \"parse_error\", \"skipped\": false, \"skip_reason\": \"\", \"smt\": {\"benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"counterexample\": null, \"diagnostics\": null, \"well_formedness\": \"ok\"}}",
+      "direct": "unclassified",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:2",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "task": "parse_input",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "unclassified",
+      "historical_reason": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:2: unclassified: {\"qualname\": \"parse_input\", \"gold_benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"in_fragment\": true, \"pre_exact\": false, \"post_exact\": false, \"contract_equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"pre_relation\": \"parse_error\", \"post_relation\": \"parse_error\", \"skipped\": false, \"skip_reason\": \"\", \"smt\": {\"benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"counterexample\": null, \"diagnostics\": null, \"well_formedness\": \"ok\"}}",
+      "direct": "unclassified",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:3",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "task": "parse_input",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "unclassified",
+      "historical_reason": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:3: unclassified: {\"qualname\": \"parse_input\", \"gold_benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"in_fragment\": true, \"pre_exact\": false, \"post_exact\": false, \"contract_equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"pre_relation\": \"parse_error\", \"post_relation\": \"parse_error\", \"skipped\": false, \"skip_reason\": \"\", \"smt\": {\"benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"counterexample\": null, \"diagnostics\": null, \"well_formedness\": \"ok\"}}",
+      "direct": "unclassified",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:4",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "task": "parse_input",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "unclassified",
+      "historical_reason": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:4: unclassified: {\"qualname\": \"parse_input\", \"gold_benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"in_fragment\": true, \"pre_exact\": false, \"post_exact\": false, \"contract_equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"pre_relation\": \"parse_error\", \"post_relation\": \"parse_error\", \"skipped\": false, \"skip_reason\": \"\", \"smt\": {\"benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"counterexample\": null, \"diagnostics\": null, \"well_formedness\": \"ok\"}}",
+      "direct": "unclassified",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:baseline:0",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "task": "parse_input",
+      "channel": "spec",
+      "arm": "baseline",
+      "historical": "unclassified",
+      "historical_reason": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:baseline:0: unclassified: {\"qualname\": \"parse_input\", \"gold_benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"in_fragment\": true, \"pre_exact\": false, \"post_exact\": false, \"contract_equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"pre_relation\": \"parse_error\", \"post_relation\": \"parse_error\", \"skipped\": false, \"skip_reason\": \"\", \"smt\": {\"benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"counterexample\": null, \"diagnostics\": null, \"well_formedness\": \"ok\"}}",
+      "direct": "unclassified",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:1",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "task": "parse_input",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "unclassified",
+      "historical_reason": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:1: unclassified: {\"qualname\": \"parse_input\", \"gold_benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"in_fragment\": true, \"pre_exact\": false, \"post_exact\": false, \"contract_equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"pre_relation\": \"parse_error\", \"post_relation\": \"parse_error\", \"skipped\": false, \"skip_reason\": \"\", \"smt\": {\"benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"counterexample\": null, \"diagnostics\": null, \"well_formedness\": \"ok\"}}",
+      "direct": "unclassified",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:2",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "task": "parse_input",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "unclassified",
+      "historical_reason": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:2: unclassified: {\"qualname\": \"parse_input\", \"gold_benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"in_fragment\": true, \"pre_exact\": false, \"post_exact\": false, \"contract_equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"pre_relation\": \"parse_error\", \"post_relation\": \"parse_error\", \"skipped\": false, \"skip_reason\": \"\", \"smt\": {\"benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"counterexample\": null, \"diagnostics\": null, \"well_formedness\": \"ok\"}}",
+      "direct": "unclassified",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:3",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "task": "parse_input",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "unclassified",
+      "historical_reason": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:3: unclassified: {\"qualname\": \"parse_input\", \"gold_benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"in_fragment\": true, \"pre_exact\": false, \"post_exact\": false, \"contract_equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"pre_relation\": \"parse_error\", \"post_relation\": \"parse_error\", \"skipped\": false, \"skip_reason\": \"\", \"smt\": {\"benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"counterexample\": null, \"diagnostics\": null, \"well_formedness\": \"ok\"}}",
+      "direct": "unclassified",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:4",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "task": "parse_input",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "unclassified",
+      "historical_reason": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:4: unclassified: {\"qualname\": \"parse_input\", \"gold_benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"in_fragment\": true, \"pre_exact\": false, \"post_exact\": false, \"contract_equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"pre_relation\": \"parse_error\", \"post_relation\": \"parse_error\", \"skipped\": false, \"skip_reason\": \"\", \"smt\": {\"benchmark_id\": \"python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input\", \"equivalent\": false, \"reason\": \"formula_parse_error: Non-sequence passed as a sequence\", \"counterexample\": null, \"diagnostics\": null, \"well_formedness\": \"ok\"}}",
+      "direct": "unclassified",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:baseline:0",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:baseline:0",
+      "task": "determine_column",
+      "channel": "code",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:1",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:baseline:0",
+      "task": "determine_column",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:2",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:baseline:0",
+      "task": "determine_column",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:3",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:3",
+      "task": "determine_column",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:4",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:3",
+      "task": "determine_column",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:baseline:0",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:baseline:0",
+      "task": "determine_column",
+      "channel": "spec",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:1",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:1",
+      "task": "determine_column",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:2",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:2",
+      "task": "determine_column",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:3",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:baseline:0",
+      "task": "determine_column",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:4",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:2",
+      "task": "determine_column",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "task": "solve",
+      "channel": "code",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:treatment:1",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "task": "solve",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:treatment:2",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "task": "solve",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:treatment:3",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "task": "solve",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:treatment:4",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "task": "solve",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:spec:baseline:0",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "task": "solve",
+      "channel": "spec",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:spec:treatment:1",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "task": "solve",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:spec:treatment:2",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "task": "solve",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:spec:treatment:3",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "task": "solve",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:spec:treatment:4",
+      "comparison_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "task": "solve",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:baseline:0",
+      "comparison_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:baseline:0",
+      "task": "Entry.duration",
+      "channel": "code",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:treatment:1",
+      "comparison_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:baseline:0",
+      "task": "Entry.duration",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:treatment:2",
+      "comparison_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:baseline:0",
+      "task": "Entry.duration",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:treatment:3",
+      "comparison_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:baseline:0",
+      "task": "Entry.duration",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:treatment:4",
+      "comparison_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:baseline:0",
+      "task": "Entry.duration",
+      "channel": "code",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_pre_spec",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "pre_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:baseline:0",
+      "comparison_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:baseline:0",
+      "task": "Entry.duration",
+      "channel": "spec",
+      "arm": "baseline",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:treatment:1",
+      "comparison_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:baseline:0",
+      "task": "Entry.duration",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:treatment:2",
+      "comparison_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:baseline:0",
+      "task": "Entry.duration",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:treatment:3",
+      "comparison_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:baseline:0",
+      "task": "Entry.duration",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:treatment:4",
+      "comparison_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:baseline:0",
+      "task": "Entry.duration",
+      "channel": "spec",
+      "arm": "treatment",
+      "historical": "non_equivalent",
+      "historical_reason": "case_post_code",
+      "direct": "non_equivalent",
+      "typed": "non_equivalent",
+      "experimental": "non_equivalent",
+      "experimental_reason": "post_xor_sat"
+    }
+  ],
+  "comparisons": {
+    "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0": {
+      "case": {
+        "benchmark_id": "crosshair_examples::PEP316::correct_code::arith.py::swap",
+        "arg_types": {
+          "things": "Tuple[int, int]"
+        },
+        "return_type": "Tuple[int, int]"
+      },
+      "gold": [
+        [],
+        "And(ret[0] == things[1], ret[1] == things[0])"
+      ],
+      "candidate": [
+        [],
+        "And(ret[0] == things[1], ret[1] == things[0])"
+      ],
+      "direct": {
+        "status": "equivalent",
+        "reason": "both_xor_unsat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(assert\n (xor and and))\n(check-sat)\n"
+          },
+          "post_xor_on_common_domain": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun things () (Seq Int))\n(declare-fun ret () (Seq Int))\n(assert\n (let (($x16 (and (= (seq.nth ret 0) (seq.nth things 1)) (= (seq.nth ret 1) (seq.nth things 0)))))\n(and and and (xor $x16 $x16))))\n(check-sat)\n"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0": {
+      "case": {
+        "benchmark_id": "crosshair_examples::deal::correct_code::average.py::average",
+        "arg_types": {
+          "numbers": "List[float]"
+        },
+        "return_type": "float"
+      },
+      "gold": [
+        [
+          "Length(numbers) > 0"
+        ],
+        "And(Exists([k], And(0 <= k, k < Length(numbers), numbers[k] <= ret)), Exists([k], And(0 <= k, k < Length(numbers), numbers[k] >= ret)))"
+      ],
+      "candidate": [
+        [],
+        "ret == ret"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun numbers () (Seq Real))\n(assert\n (let (($x58 (and (> (seq.len numbers) 0))))\n(xor $x58 and)))\n(check-sat)\n",
+            "model": "(define-fun numbers () (Seq Real)\n  (as seq.empty (Seq Real)))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:baseline:0": {
+      "case": {
+        "benchmark_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column",
+        "arg_types": {
+          "lines": "List[str]"
+        },
+        "return_type": "List[str]"
+      },
+      "gold": [
+        [
+          "ForAll([_k0], Implies(And(0 <= _k0, _k0 < Length(lines)), Contains(lines[_k0], ',')))"
+        ],
+        "And(Length(ret) == Length(lines), ForAll([_k0], Implies(And(0 <= _k0, _k0 < Length(lines)), And(PrefixOf(ret[_k0], lines[_k0]), Not(Contains(ret[_k0], ',')), PrefixOf(Concat(ret[_k0], ','), lines[_k0])))))"
+      ],
+      "candidate": [
+        [
+          "ForAll([i], Implies(0 <= i, And(i < Length(lines), Contains(lines[i], ','))))"
+        ],
+        "Length(ret) == Length(lines)"
+      ],
+      "direct": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unknown",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(assert\n (let (($x90 (forall ((i Int) )(let ((?x29 (seq.nth_i lines i)))\n(let (($x82 (str.contains ?x29 \",\")))\n(let (($x33 (not (<= (seq.len lines) i))))\n(let (($x53 (>= i 0)))\n(let (($x26 (and $x53 $x33)))\n(let (($x88 (and $x33 (ite $x26 $x82 (str.contains (seq.nth_u lines i) \",\")))))\n(let (($x78 (not $x53)))\n(or $x78 $x88)))))))))\n))\n(let (($x93 (forall ((_k0 Int) )(let ((?x29 (seq.nth_i lines _k0)))\n(let (($x82 (str.contains ?x29 \",\")))\n(or (not (and (>= _k0 0) (not (<= (seq.len lines) _k0)))) $x82))))\n))\n(not (= $x93 $x90)))))\n(check-sat)\n",
+            "reason_unknown": "smt tactic failed to show goal to be sat/unsat (incomplete quantifiers)"
+          },
+          "post_xor_on_common_domain": {
+            "status": "unknown",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(declare-fun ret () (Seq String))\n(assert\n (forall ((_k0 Int) )(let ((?x72 (seq.nth_i lines _k0)))\n (let (($x20 (str.contains ?x72 \",\")))\n (let (($x64 (not (<= (seq.len lines) _k0))))\n (let (($x53 (>= _k0 0)))\n (let (($x109 (and $x53 $x64)))\n (let (($x110 (not $x109)))\n (or $x110 $x20))))))))\n )\n(assert\n (forall ((i Int) )(let ((?x72 (seq.nth_i lines i)))\n (let (($x20 (str.contains ?x72 \",\")))\n (let (($x64 (not (<= (seq.len lines) i))))\n (let (($x53 (>= i 0)))\n (let (($x109 (and $x53 $x64)))\n (let (($x105 (and $x64 (ite $x109 $x20 (str.contains (seq.nth_u lines i) \",\")))))\n (let (($x45 (not $x53)))\n (or $x45 $x105)))))))))\n )\n(assert\n (let ((?x7 (seq.len lines)))\n(let ((?x56 (seq.len ret)))\n(let (($x36 (= ?x56 ?x7)))\n(let (($x206 (forall ((_k0 Int) )(let ((?x73 (seq.nth_u lines _k0)))\n(let ((?x67 (seq.nth_u ret _k0)))\n(let ((?x217 (str.++ ?x67 \",\")))\n(let (($x64 (not (<= (seq.len lines) _k0))))\n(let (($x53 (>= _k0 0)))\n(let (($x109 (and $x53 $x64)))\n(let (($x193 (ite $x109 (str.prefixof ?x217 (seq.nth_i lines _k0)) (str.prefixof ?x217 ?x73))))\n(let ((?x72 (seq.nth_i lines _k0)))\n(let ((?x48 (seq.nth_i ret _k0)))\n(let ((?x216 (str.++ ?x48 \",\")))\n(let (($x126 (and $x53 (not (<= (seq.len ret) _k0)))))\n(let (($x323 (ite $x126 (ite $x109 (str.prefixof ?x216 ?x72) (str.prefixof ?x216 ?x73)) $x193)))\n(let (($x101 (not (ite $x126 (str.contains ?x48 \",\") (str.contains ?x67 \",\")))))\n(let (($x549 (ite $x126 (ite $x109 (str.prefixof ?x48 ?x72) (str.prefixof ?x48 ?x73)) (ite $x109 (str.prefixof ?x67 ?x72) (str.prefixof ?x67 ?x73)))))\n(let (($x110 (not $x109)))\n(or $x110 (and $x549 $x101 $x323))))))))))))))))))\n))\n(not (= (and $x36 $x206) $x36)))))))\n(check-sat)\n",
+            "reason_unknown": "smt tactic failed to show goal to be sat/unsat (incomplete (theory seq))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": {
+        "status": "non_equivalent",
+        "reason": "singleton_csv_pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unknown",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(assert\n (let (($x90 (forall ((i Int) )(let ((?x29 (seq.nth_i lines i)))\n(let (($x82 (str.contains ?x29 \",\")))\n(let (($x33 (not (<= (seq.len lines) i))))\n(let (($x53 (>= i 0)))\n(let (($x26 (and $x53 $x33)))\n(let (($x88 (and $x33 (ite $x26 $x82 (str.contains (seq.nth_u lines i) \",\")))))\n(let (($x78 (not $x53)))\n(or $x78 $x88)))))))))\n))\n(let (($x93 (forall ((_k0 Int) )(let ((?x29 (seq.nth_i lines _k0)))\n(let (($x82 (str.contains ?x29 \",\")))\n(or (not (and (>= _k0 0) (not (<= (seq.len lines) _k0)))) $x82))))\n))\n(not (= $x93 $x90)))))\n(check-sat)\n",
+            "reason_unknown": "smt tactic failed to show goal to be sat/unsat (incomplete quantifiers)"
+          },
+          "post_xor_on_common_domain": {
+            "status": "unknown",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(declare-fun ret () (Seq String))\n(assert\n (forall ((_k0 Int) )(let ((?x72 (seq.nth_i lines _k0)))\n (let (($x20 (str.contains ?x72 \",\")))\n (let (($x64 (not (<= (seq.len lines) _k0))))\n (let (($x53 (>= _k0 0)))\n (let (($x109 (and $x53 $x64)))\n (let (($x110 (not $x109)))\n (or $x110 $x20))))))))\n )\n(assert\n (forall ((i Int) )(let ((?x72 (seq.nth_i lines i)))\n (let (($x20 (str.contains ?x72 \",\")))\n (let (($x64 (not (<= (seq.len lines) i))))\n (let (($x53 (>= i 0)))\n (let (($x109 (and $x53 $x64)))\n (let (($x105 (and $x64 (ite $x109 $x20 (str.contains (seq.nth_u lines i) \",\")))))\n (let (($x45 (not $x53)))\n (or $x45 $x105)))))))))\n )\n(assert\n (let ((?x7 (seq.len lines)))\n(let ((?x56 (seq.len ret)))\n(let (($x36 (= ?x56 ?x7)))\n(let (($x206 (forall ((_k0 Int) )(let ((?x73 (seq.nth_u lines _k0)))\n(let ((?x67 (seq.nth_u ret _k0)))\n(let ((?x217 (str.++ ?x67 \",\")))\n(let (($x64 (not (<= (seq.len lines) _k0))))\n(let (($x53 (>= _k0 0)))\n(let (($x109 (and $x53 $x64)))\n(let (($x193 (ite $x109 (str.prefixof ?x217 (seq.nth_i lines _k0)) (str.prefixof ?x217 ?x73))))\n(let ((?x72 (seq.nth_i lines _k0)))\n(let ((?x48 (seq.nth_i ret _k0)))\n(let ((?x216 (str.++ ?x48 \",\")))\n(let (($x126 (and $x53 (not (<= (seq.len ret) _k0)))))\n(let (($x323 (ite $x126 (ite $x109 (str.prefixof ?x216 ?x72) (str.prefixof ?x216 ?x73)) $x193)))\n(let (($x101 (not (ite $x126 (str.contains ?x48 \",\") (str.contains ?x67 \",\")))))\n(let (($x549 (ite $x126 (ite $x109 (str.prefixof ?x48 ?x72) (str.prefixof ?x48 ?x73)) (ite $x109 (str.prefixof ?x67 ?x72) (str.prefixof ?x67 ?x73)))))\n(let (($x110 (not $x109)))\n(or $x110 (and $x549 $x101 $x323))))))))))))))))))\n))\n(not (= (and $x36 $x206) $x36)))))))\n(check-sat)\n",
+            "reason_unknown": "smt tactic failed to show goal to be sat/unsat (incomplete (theory seq))"
+          }
+        },
+        "singleton_csv_witness": {
+          "input": [
+            "a,b"
+          ],
+          "proposed_wrong_return": [
+            "x"
+          ],
+          "outside_index_checks": [
+            {
+              "smt": "(let ((a!1 (and (>= index!5 0) (< index!5 (seq.len (seq.unit \"a,b\"))))))\n(let ((a!2 (=> a!1 (str.contains (seq.nth (seq.unit \"a,b\") index!5) \",\"))))\n  (and (distinct index!5 0) (not a!2))))",
+              "result": {
+                "status": "unsat"
+              }
+            },
+            {
+              "smt": "(let ((a!1 (and (< index!6 (seq.len (seq.unit \"a,b\")))\n                (str.contains (seq.nth (seq.unit \"a,b\") index!6) \",\"))))\n  (and (distinct index!6 0) (not (=> (>= index!6 0) a!1))))",
+              "result": {
+                "status": "sat"
+              }
+            },
+            {
+              "smt": "(let ((a!1 (and (< 1 (seq.len (seq.unit \"a,b\")))\n                (str.contains (seq.nth (seq.unit \"a,b\") 1) \",\"))))\n  (=> (>= 1 0) a!1))",
+              "result": {
+                "status": "unsat"
+              }
+            }
+          ],
+          "checks": {
+            "pre_xor": {
+              "status": "sat",
+              "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(assert\n (let (($x35 (and false)))\n(let (($x215 (=> (and (>= 0 0) (< 0 (seq.len (seq.unit \"a,b\")))) (str.contains (seq.nth (seq.unit \"a,b\") 0) \",\"))))\n(let (($x76 (and $x215)))\n(xor $x76 $x35)))))\n(check-sat)\n",
+              "model": ""
+            }
+          },
+          "kind": "pre_xor"
+        }
+      }
+    },
+    "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:baseline:0": {
+      "case": {
+        "benchmark_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column",
+        "arg_types": {
+          "lines": "List[str]"
+        },
+        "return_type": "List[str]"
+      },
+      "gold": [
+        [
+          "ForAll([_k0], Implies(And(0 <= _k0, _k0 < Length(lines)), Contains(lines[_k0], ',')))"
+        ],
+        "And(Length(ret) == Length(lines), ForAll([_k0], Implies(And(0 <= _k0, _k0 < Length(lines)), And(PrefixOf(ret[_k0], lines[_k0]), Not(Contains(ret[_k0], ',')), PrefixOf(Concat(ret[_k0], ','), lines[_k0])))))"
+      ],
+      "candidate": [
+        [
+          "ForAll([i], Implies(And(0 <= i, i < Length(lines)), Contains(lines[i], ',')))"
+        ],
+        "Length(ret) == Length(lines)"
+      ],
+      "direct": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(assert\n (let (($x60 (forall ((i Int) )(let (($x17 (>= i 0)))\n(let (($x7 (and $x17 (< i (seq.len lines)))))\n(=> $x7 (str.contains (seq.nth lines i) \",\")))))\n))\n(let (($x12 (and $x60)))\n(let (($x41 (forall ((_k0 Int) )(let (($x17 (>= _k0 0)))\n(let (($x7 (and $x17 (< _k0 (seq.len lines)))))\n(=> $x7 (str.contains (seq.nth lines _k0) \",\")))))\n))\n(let (($x62 (and $x41)))\n(xor $x62 $x12))))))\n(check-sat)\n"
+          },
+          "post_xor_on_common_domain": {
+            "status": "unknown",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(declare-fun ret () (Seq String))\n(assert\n (forall ((_k0 Int) )(let (($x17 (>= _k0 0)))\n (let (($x375 (and $x17 (not (<= (seq.len lines) _k0)))))\n (let (($x119 (not $x375)))\n (or $x119 (str.contains (seq.nth_i lines _k0) \",\"))))))\n )\n(assert\n (forall ((i Int) )(let (($x17 (>= i 0)))\n (let (($x375 (and $x17 (not (<= (seq.len lines) i)))))\n (let (($x119 (not $x375)))\n (or $x119 (str.contains (seq.nth_i lines i) \",\"))))))\n )\n(assert\n (let ((?x92 (seq.len lines)))\n(let ((?x97 (seq.len ret)))\n(let (($x143 (= ?x97 ?x92)))\n(let (($x339 (forall ((_k0 Int) )(let ((?x14 (seq.nth_u lines _k0)))\n(let ((?x80 (seq.nth_u ret _k0)))\n(let ((?x344 (str.++ ?x80 \",\")))\n(let (($x17 (>= _k0 0)))\n(let (($x375 (and $x17 (not (<= (seq.len lines) _k0)))))\n(let (($x356 (ite $x375 (str.prefixof ?x344 (seq.nth_i lines _k0)) (str.prefixof ?x344 ?x14))))\n(let ((?x50 (seq.nth_i lines _k0)))\n(let ((?x74 (seq.nth_i ret _k0)))\n(let ((?x737 (str.++ ?x74 \",\")))\n(let (($x137 (and $x17 (not (<= (seq.len ret) _k0)))))\n(let (($x81 (ite $x137 (ite $x375 (str.prefixof ?x737 ?x50) (str.prefixof ?x737 ?x14)) $x356)))\n(let (($x354 (not (ite $x137 (str.contains ?x74 \",\") (str.contains ?x80 \",\")))))\n(let (($x358 (ite $x137 (ite $x375 (str.prefixof ?x74 ?x50) (str.prefixof ?x74 ?x14)) (ite $x375 (str.prefixof ?x80 ?x50) (str.prefixof ?x80 ?x14)))))\n(let (($x119 (not $x375)))\n(or $x119 (and $x358 $x354 $x81)))))))))))))))))\n))\n(not (= (and $x143 $x339) $x143)))))))\n(check-sat)\n",
+            "reason_unknown": "smt tactic failed to show goal to be sat/unsat (incomplete (theory seq))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": {
+        "status": "non_equivalent",
+        "reason": "singleton_csv_post_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(assert\n (let (($x60 (forall ((i Int) )(let (($x17 (>= i 0)))\n(let (($x7 (and $x17 (< i (seq.len lines)))))\n(=> $x7 (str.contains (seq.nth lines i) \",\")))))\n))\n(let (($x12 (and $x60)))\n(let (($x41 (forall ((_k0 Int) )(let (($x17 (>= _k0 0)))\n(let (($x7 (and $x17 (< _k0 (seq.len lines)))))\n(=> $x7 (str.contains (seq.nth lines _k0) \",\")))))\n))\n(let (($x62 (and $x41)))\n(xor $x62 $x12))))))\n(check-sat)\n"
+          },
+          "post_xor_on_common_domain": {
+            "status": "unknown",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(declare-fun ret () (Seq String))\n(assert\n (forall ((_k0 Int) )(let (($x17 (>= _k0 0)))\n (let (($x375 (and $x17 (not (<= (seq.len lines) _k0)))))\n (let (($x119 (not $x375)))\n (or $x119 (str.contains (seq.nth_i lines _k0) \",\"))))))\n )\n(assert\n (forall ((i Int) )(let (($x17 (>= i 0)))\n (let (($x375 (and $x17 (not (<= (seq.len lines) i)))))\n (let (($x119 (not $x375)))\n (or $x119 (str.contains (seq.nth_i lines i) \",\"))))))\n )\n(assert\n (let ((?x92 (seq.len lines)))\n(let ((?x97 (seq.len ret)))\n(let (($x143 (= ?x97 ?x92)))\n(let (($x339 (forall ((_k0 Int) )(let ((?x14 (seq.nth_u lines _k0)))\n(let ((?x80 (seq.nth_u ret _k0)))\n(let ((?x344 (str.++ ?x80 \",\")))\n(let (($x17 (>= _k0 0)))\n(let (($x375 (and $x17 (not (<= (seq.len lines) _k0)))))\n(let (($x356 (ite $x375 (str.prefixof ?x344 (seq.nth_i lines _k0)) (str.prefixof ?x344 ?x14))))\n(let ((?x50 (seq.nth_i lines _k0)))\n(let ((?x74 (seq.nth_i ret _k0)))\n(let ((?x737 (str.++ ?x74 \",\")))\n(let (($x137 (and $x17 (not (<= (seq.len ret) _k0)))))\n(let (($x81 (ite $x137 (ite $x375 (str.prefixof ?x737 ?x50) (str.prefixof ?x737 ?x14)) $x356)))\n(let (($x354 (not (ite $x137 (str.contains ?x74 \",\") (str.contains ?x80 \",\")))))\n(let (($x358 (ite $x137 (ite $x375 (str.prefixof ?x74 ?x50) (str.prefixof ?x74 ?x14)) (ite $x375 (str.prefixof ?x80 ?x50) (str.prefixof ?x80 ?x14)))))\n(let (($x119 (not $x375)))\n(or $x119 (and $x358 $x354 $x81)))))))))))))))))\n))\n(not (= (and $x143 $x339) $x143)))))))\n(check-sat)\n",
+            "reason_unknown": "smt tactic failed to show goal to be sat/unsat (incomplete (theory seq))"
+          }
+        },
+        "singleton_csv_witness": {
+          "input": [
+            "a,b"
+          ],
+          "proposed_wrong_return": [
+            "x"
+          ],
+          "outside_index_checks": [
+            {
+              "smt": "(let ((a!1 (and (>= index!10 0) (< index!10 (seq.len (seq.unit \"a,b\"))))))\n(let ((a!2 (=> a!1 (str.contains (seq.nth (seq.unit \"a,b\") index!10) \",\"))))\n  (and (distinct index!10 0) (not a!2))))",
+              "result": {
+                "status": "unsat"
+              }
+            },
+            {
+              "smt": "(let ((a!1 (and (>= index!11 0) (< index!11 (seq.len (seq.unit \"a,b\"))))))\n(let ((a!2 (=> a!1 (str.contains (seq.nth (seq.unit \"a,b\") index!11) \",\"))))\n  (and (distinct index!11 0) (not a!2))))",
+              "result": {
+                "status": "unsat"
+              }
+            },
+            {
+              "smt": "(let ((a!1 (and (>= index!12 0) (< index!12 (seq.len (seq.unit \"a,b\")))))\n      (a!2 (not (str.contains (seq.nth (seq.unit \"x\") index!12) \",\")))\n      (a!3 (str.prefixof (str.++ (seq.nth (seq.unit \"x\") index!12) \",\")\n                         (seq.nth (seq.unit \"a,b\") index!12))))\n(let ((a!4 (and (str.prefixof (seq.nth (seq.unit \"x\") index!12)\n                              (seq.nth (seq.unit \"a,b\") index!12))\n                a!2\n                a!3)))\n  (and (distinct index!12 0) (not (=> a!1 a!4)))))",
+              "result": {
+                "status": "unsat"
+              }
+            }
+          ],
+          "checks": {
+            "pre_xor": {
+              "status": "unsat",
+              "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(assert\n (let (($x800 (=> (and (>= 0 0) (< 0 (seq.len (seq.unit \"a,b\")))) (str.contains (seq.nth (seq.unit \"a,b\") 0) \",\"))))\n(let (($x221 (and $x800)))\n(xor $x221 $x221))))\n(check-sat)\n"
+            },
+            "post_xor": {
+              "status": "sat",
+              "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(assert\n (let ((?x36 (seq.unit \"a,b\")))\n(let ((?x24 (seq.len ?x36)))\n(let (($x223 (= (seq.len (seq.unit \"x\")) ?x24)))\n(let ((?x133 (seq.nth ?x36 0)))\n(let (($x286 (str.prefixof (str.++ (seq.nth (seq.unit \"x\") 0) \",\") ?x133)))\n(let (($x525 (and (str.prefixof (seq.nth (seq.unit \"x\") 0) ?x133) (not (str.contains (seq.nth (seq.unit \"x\") 0) \",\")) $x286)))\n(let (($x535 (and (>= 0 0) (< 0 ?x24))))\n(let (($x19 (and $x223 (=> $x535 $x525))))\n(let (($x221 (and (=> $x535 (str.contains ?x133 \",\")))))\n(and $x221 $x221 (xor $x19 $x223))))))))))))\n(check-sat)\n",
+              "model": ""
+            }
+          },
+          "kind": "post_xor"
+        }
+      }
+    },
+    "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:3": {
+      "case": {
+        "benchmark_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column",
+        "arg_types": {
+          "lines": "List[str]"
+        },
+        "return_type": "List[str]"
+      },
+      "gold": [
+        [
+          "ForAll([_k0], Implies(And(0 <= _k0, _k0 < Length(lines)), Contains(lines[_k0], ',')))"
+        ],
+        "And(Length(ret) == Length(lines), ForAll([_k0], Implies(And(0 <= _k0, _k0 < Length(lines)), And(PrefixOf(ret[_k0], lines[_k0]), Not(Contains(ret[_k0], ',')), PrefixOf(Concat(ret[_k0], ','), lines[_k0])))))"
+      ],
+      "candidate": [
+        [],
+        "ret == ret"
+      ],
+      "direct": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unknown",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(assert\n (let (($x370 (forall ((_k0 Int) )(or (not (and (>= _k0 0) (not (<= (seq.len lines) _k0)))) (str.contains (seq.nth_i lines _k0) \",\")))\n))\n(not $x370)))\n(check-sat)\n",
+            "reason_unknown": "smt tactic failed to show goal to be sat/unsat (incomplete (theory seq))"
+          },
+          "post_xor_on_common_domain": {
+            "status": "unknown",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(declare-fun ret () (Seq String))\n(assert\n (forall ((_k0 Int) )(let (($x313 (>= _k0 0)))\n (let (($x525 (and $x313 (not (<= (seq.len lines) _k0)))))\n (let (($x533 (not $x525)))\n (or $x533 (str.contains (seq.nth_i lines _k0) \",\"))))))\n )\n(assert\n (let (($x764 (forall ((_k0 Int) )(let ((?x215 (seq.nth_u lines _k0)))\n(let ((?x335 (seq.nth_u ret _k0)))\n(let ((?x177 (str.++ ?x335 \",\")))\n(let (($x313 (>= _k0 0)))\n(let (($x525 (and $x313 (not (<= (seq.len lines) _k0)))))\n(let (($x1913 (ite $x525 (str.prefixof ?x177 (seq.nth_i lines _k0)) (str.prefixof ?x177 ?x215))))\n(let ((?x51 (seq.nth_i lines _k0)))\n(let ((?x19 (seq.nth_i ret _k0)))\n(let ((?x303 (str.++ ?x19 \",\")))\n(let (($x239 (and $x313 (not (<= (seq.len ret) _k0)))))\n(let (($x418 (ite $x239 (ite $x525 (str.prefixof ?x303 ?x51) (str.prefixof ?x303 ?x215)) $x1913)))\n(let (($x168 (not (ite $x239 (str.contains ?x19 \",\") (str.contains ?x335 \",\")))))\n(let (($x342 (ite $x239 (ite $x525 (str.prefixof ?x19 ?x51) (str.prefixof ?x19 ?x215)) (ite $x525 (str.prefixof ?x335 ?x51) (str.prefixof ?x335 ?x215)))))\n(let (($x533 (not $x525)))\n(or $x533 (and $x342 $x168 $x418)))))))))))))))))\n))\n(let ((?x523 (seq.len lines)))\n(let ((?x535 (seq.len ret)))\n(let (($x133 (= ?x535 ?x523)))\n(not (and $x133 $x764)))))))\n(check-sat)\n",
+            "reason_unknown": "smt tactic failed to show goal to be sat/unsat (incomplete (theory seq))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": {
+        "status": "non_equivalent",
+        "reason": "singleton_csv_post_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unknown",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(assert\n (let (($x370 (forall ((_k0 Int) )(or (not (and (>= _k0 0) (not (<= (seq.len lines) _k0)))) (str.contains (seq.nth_i lines _k0) \",\")))\n))\n(not $x370)))\n(check-sat)\n",
+            "reason_unknown": "smt tactic failed to show goal to be sat/unsat (incomplete (theory seq))"
+          },
+          "post_xor_on_common_domain": {
+            "status": "unknown",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(declare-fun ret () (Seq String))\n(assert\n (forall ((_k0 Int) )(let (($x313 (>= _k0 0)))\n (let (($x525 (and $x313 (not (<= (seq.len lines) _k0)))))\n (let (($x533 (not $x525)))\n (or $x533 (str.contains (seq.nth_i lines _k0) \",\"))))))\n )\n(assert\n (let (($x764 (forall ((_k0 Int) )(let ((?x215 (seq.nth_u lines _k0)))\n(let ((?x335 (seq.nth_u ret _k0)))\n(let ((?x177 (str.++ ?x335 \",\")))\n(let (($x313 (>= _k0 0)))\n(let (($x525 (and $x313 (not (<= (seq.len lines) _k0)))))\n(let (($x1913 (ite $x525 (str.prefixof ?x177 (seq.nth_i lines _k0)) (str.prefixof ?x177 ?x215))))\n(let ((?x51 (seq.nth_i lines _k0)))\n(let ((?x19 (seq.nth_i ret _k0)))\n(let ((?x303 (str.++ ?x19 \",\")))\n(let (($x239 (and $x313 (not (<= (seq.len ret) _k0)))))\n(let (($x418 (ite $x239 (ite $x525 (str.prefixof ?x303 ?x51) (str.prefixof ?x303 ?x215)) $x1913)))\n(let (($x168 (not (ite $x239 (str.contains ?x19 \",\") (str.contains ?x335 \",\")))))\n(let (($x342 (ite $x239 (ite $x525 (str.prefixof ?x19 ?x51) (str.prefixof ?x19 ?x215)) (ite $x525 (str.prefixof ?x335 ?x51) (str.prefixof ?x335 ?x215)))))\n(let (($x533 (not $x525)))\n(or $x533 (and $x342 $x168 $x418)))))))))))))))))\n))\n(let ((?x523 (seq.len lines)))\n(let ((?x535 (seq.len ret)))\n(let (($x133 (= ?x535 ?x523)))\n(not (and $x133 $x764)))))))\n(check-sat)\n",
+            "reason_unknown": "smt tactic failed to show goal to be sat/unsat (incomplete (theory seq))"
+          }
+        },
+        "singleton_csv_witness": {
+          "input": [
+            "a,b"
+          ],
+          "proposed_wrong_return": [
+            "x"
+          ],
+          "outside_index_checks": [
+            {
+              "smt": "(let ((a!1 (and (>= index!15 0) (< index!15 (seq.len (seq.unit \"a,b\"))))))\n(let ((a!2 (=> a!1 (str.contains (seq.nth (seq.unit \"a,b\") index!15) \",\"))))\n  (and (distinct index!15 0) (not a!2))))",
+              "result": {
+                "status": "unsat"
+              }
+            },
+            {
+              "smt": "(let ((a!1 (and (>= index!16 0) (< index!16 (seq.len (seq.unit \"a,b\")))))\n      (a!2 (not (str.contains (seq.nth (seq.unit \"x\") index!16) \",\")))\n      (a!3 (str.prefixof (str.++ (seq.nth (seq.unit \"x\") index!16) \",\")\n                         (seq.nth (seq.unit \"a,b\") index!16))))\n(let ((a!4 (and (str.prefixof (seq.nth (seq.unit \"x\") index!16)\n                              (seq.nth (seq.unit \"a,b\") index!16))\n                a!2\n                a!3)))\n  (and (distinct index!16 0) (not (=> a!1 a!4)))))",
+              "result": {
+                "status": "unsat"
+              }
+            }
+          ],
+          "checks": {
+            "pre_xor": {
+              "status": "unsat",
+              "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(assert\n (let (($x329 (=> (and (>= 0 0) (< 0 (seq.len (seq.unit \"a,b\")))) (str.contains (seq.nth (seq.unit \"a,b\") 0) \",\"))))\n(let (($x13 (and $x329)))\n(xor $x13 and))))\n(check-sat)\n"
+            },
+            "post_xor": {
+              "status": "sat",
+              "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(assert\n (let ((?x143 (seq.unit \"x\")))\n(let (($x549 (= ?x143 ?x143)))\n(let ((?x452 (seq.unit \"a,b\")))\n(let ((?x320 (seq.nth ?x452 0)))\n(let (($x500 (and (str.prefixof (seq.nth ?x143 0) ?x320) (not (str.contains (seq.nth ?x143 0) \",\")) (str.prefixof (str.++ (seq.nth ?x143 0) \",\") ?x320))))\n(let (($x372 (and (>= 0 0) (< 0 (seq.len ?x452)))))\n(let (($x47 (and (= (seq.len ?x143) (seq.len ?x452)) (=> $x372 $x500))))\n(let (($x13 (and (=> $x372 (str.contains ?x320 \",\")))))\n(and $x13 and (xor $x47 $x549)))))))))))\n(check-sat)\n",
+              "model": ""
+            }
+          },
+          "kind": "post_xor"
+        }
+      }
+    },
+    "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:baseline:0": {
+      "case": {
+        "benchmark_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs",
+        "arg_types": {
+          "x": "List[T]"
+        },
+        "return_type": "List[Tuple[T, T]]"
+      },
+      "gold": [
+        [],
+        "Length(ret) == max(0, Length(x) - 1)"
+      ],
+      "candidate": [
+        [],
+        "ret == ret"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "post_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(assert\n (xor and and))\n(check-sat)\n"
+          },
+          "post_xor_on_common_domain": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun ret () (Seq (Seq Int)))\n(declare-fun x () (Seq Int))\n(assert\n (let (($x329 (= ret ret)))\n(let ((?x426 (seq.len x)))\n(let ((?x372 (- ?x426 1)))\n(let ((?x12 (seq.len ret)))\n(let (($x104 (= ?x12 (ite (>= ?x372 0) ?x372 0))))\n(and and and (xor $x104 $x329))))))))\n(check-sat)\n",
+            "model": "(define-fun x () (Seq Int)\n  (as seq.empty (Seq Int)))\n(define-fun ret () (Seq (Seq Int))\n  (seq.unit (seq.nth_i ret 0)))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:1": {
+      "case": {
+        "benchmark_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs",
+        "arg_types": {
+          "x": "List[T]"
+        },
+        "return_type": "List[Tuple[T, T]]"
+      },
+      "gold": [
+        [],
+        "Length(ret) == max(0, Length(x) - 1)"
+      ],
+      "candidate": [
+        [],
+        "Length(ret) == Length(x)"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "post_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(assert\n (xor and and))\n(check-sat)\n"
+          },
+          "post_xor_on_common_domain": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun x () (Seq Int))\n(declare-fun ret () (Seq (Seq Int)))\n(assert\n (let ((?x426 (seq.len x)))\n(let ((?x308 (seq.len ret)))\n(let (($x329 (= ?x308 ?x426)))\n(let (($x104 (= ?x308 (ite (>= (- ?x426 1) 0) (- ?x426 1) 0))))\n(and and and (xor $x104 $x329)))))))\n(check-sat)\n",
+            "model": "(define-fun x () (Seq Int)\n  (seq.unit 4))\n(define-fun ret () (Seq (Seq Int))\n  (as seq.empty (Seq (Seq Int))))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:2": {
+      "case": {
+        "benchmark_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs",
+        "arg_types": {
+          "x": "List[T]"
+        },
+        "return_type": "List[Tuple[T, T]]"
+      },
+      "gold": [
+        [],
+        "Length(ret) == max(0, Length(x) - 1)"
+      ],
+      "candidate": [
+        [],
+        "Length(ret) == Length(x) - 1"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "post_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(assert\n (xor and and))\n(check-sat)\n"
+          },
+          "post_xor_on_common_domain": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun x () (Seq Int))\n(declare-fun ret () (Seq (Seq Int)))\n(assert\n (let ((?x426 (seq.len x)))\n(let ((?x372 (- ?x426 1)))\n(let ((?x452 (seq.len ret)))\n(let (($x329 (= ?x452 ?x372)))\n(let (($x104 (= ?x452 (ite (>= ?x372 0) ?x372 0))))\n(and and and (xor $x104 $x329))))))))\n(check-sat)\n",
+            "model": "(define-fun x () (Seq Int)\n  (as seq.empty (Seq Int)))\n(define-fun ret () (Seq (Seq Int))\n  (as seq.empty (Seq (Seq Int))))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:3": {
+      "case": {
+        "benchmark_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs",
+        "arg_types": {
+          "x": "List[T]"
+        },
+        "return_type": "List[Tuple[T, T]]"
+      },
+      "gold": [
+        [],
+        "Length(ret) == max(0, Length(x) - 1)"
+      ],
+      "candidate": [
+        [
+          "Length(x) >= 0"
+        ],
+        "Length(ret) == Length(x)"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "post_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun x () (Seq Int))\n(assert\n (let ((?x426 (seq.len x)))\n(let (($x329 (>= ?x426 0)))\n(let (($x338 (and $x329)))\n(xor and $x338)))))\n(check-sat)\n"
+          },
+          "post_xor_on_common_domain": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun x () (Seq Int))\n(declare-fun ret () (Seq (Seq Int)))\n(assert\n (let ((?x426 (seq.len x)))\n(let ((?x12 (seq.len ret)))\n(let (($x488 (= ?x12 ?x426)))\n(let (($x104 (= ?x12 (ite (>= (- ?x426 1) 0) (- ?x426 1) 0))))\n(let (($x329 (>= ?x426 0)))\n(let (($x338 (and $x329)))\n(and and $x338 (xor $x104 $x488)))))))))\n(check-sat)\n",
+            "model": "(define-fun x () (Seq Int)\n  (seq.unit 4))\n(define-fun ret () (Seq (Seq Int))\n  (as seq.empty (Seq (Seq Int))))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:baseline:0": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure",
+        "arg_types": {
+          "bus_id": "int",
+          "min_time": "int"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "min_time >= 0",
+          "bus_id > 0"
+        ],
+        "And(ret >= min_time, ret < min_time + bus_id, ret % bus_id == 0)"
+      ],
+      "candidate": [
+        [
+          "bus_id > 0",
+          "min_time >= 0"
+        ],
+        "And(ret >= min_time, ret % bus_id == 0, ret - min_time < bus_id)"
+      ],
+      "direct": {
+        "status": "equivalent",
+        "reason": "both_xor_unsat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun min_time () Int)\n(declare-fun bus_id () Int)\n(assert\n (let (($x426 (>= min_time 0)))\n(let (($x329 (> bus_id 0)))\n(let (($x488 (and $x329 $x426)))\n(let (($x338 (and $x426 $x329)))\n(xor $x338 $x488))))))\n(check-sat)\n"
+          },
+          "post_xor_on_common_domain": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun bus_id () Int)\n(declare-fun min_time () Int)\n(declare-fun ret () Int)\n(assert\n (let (($x130 (= (mod ret bus_id) 0)))\n(let (($x545 (>= ret min_time)))\n(let (($x13 (and $x545 $x130 (< (- ret min_time) bus_id))))\n(let (($x104 (and $x545 (< ret (+ min_time bus_id)) $x130)))\n(let (($x426 (>= min_time 0)))\n(let (($x329 (> bus_id 0)))\n(let (($x488 (and $x329 $x426)))\n(let (($x338 (and $x426 $x329)))\n(and $x338 $x488 (xor $x104 $x13)))))))))))\n(check-sat)\n"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:1": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure",
+        "arg_types": {
+          "bus_id": "int",
+          "min_time": "int"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "min_time >= 0",
+          "bus_id > 0"
+        ],
+        "And(ret >= min_time, ret < min_time + bus_id, ret % bus_id == 0)"
+      ],
+      "candidate": [
+        [
+          "bus_id > 0"
+        ],
+        "And(ret >= min_time, ret % bus_id == 0, ret - min_time < bus_id)"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun bus_id () Int)\n(declare-fun min_time () Int)\n(assert\n (let (($x329 (> bus_id 0)))\n(let (($x360 (and $x329)))\n(let (($x426 (>= min_time 0)))\n(let (($x338 (and $x426 $x329)))\n(xor $x338 $x360))))))\n(check-sat)\n",
+            "model": "(define-fun min_time () Int\n  (- 1))\n(define-fun bus_id () Int\n  1)"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:2": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure",
+        "arg_types": {
+          "bus_id": "int",
+          "min_time": "int"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "min_time >= 0",
+          "bus_id > 0"
+        ],
+        "And(ret >= min_time, ret < min_time + bus_id, ret % bus_id == 0)"
+      ],
+      "candidate": [
+        [
+          "bus_id > 0"
+        ],
+        "If(min_time % bus_id == 0, ret == min_time, ret == min_time - min_time % bus_id + bus_id)"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun bus_id () Int)\n(declare-fun min_time () Int)\n(assert\n (let (($x338 (> bus_id 0)))\n(let (($x47 (and $x338)))\n(let (($x329 (>= min_time 0)))\n(let (($x360 (and $x329 $x338)))\n(xor $x360 $x47))))))\n(check-sat)\n",
+            "model": "(define-fun bus_id () Int\n  1)\n(define-fun min_time () Int\n  (- 1))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:baseline:0": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure",
+        "arg_types": {
+          "bus_id": "int",
+          "min_time": "int"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "min_time >= 0",
+          "bus_id > 0"
+        ],
+        "And(ret >= min_time, ret < min_time + bus_id, ret % bus_id == 0)"
+      ],
+      "candidate": [
+        [],
+        "ret >= min_time"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun bus_id () Int)\n(declare-fun min_time () Int)\n(assert\n (let (($x338 (>= min_time 0)))\n(let (($x47 (and $x338 (> bus_id 0))))\n(xor $x47 and))))\n(check-sat)\n",
+            "model": "(define-fun min_time () Int\n  (- 1))\n(define-fun bus_id () Int\n  1)"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:treatment:2": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure",
+        "arg_types": {
+          "bus_id": "int",
+          "min_time": "int"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "min_time >= 0",
+          "bus_id > 0"
+        ],
+        "And(ret >= min_time, ret < min_time + bus_id, ret % bus_id == 0)"
+      ],
+      "candidate": [
+        [
+          "bus_id >= 0",
+          "min_time >= 0"
+        ],
+        "ret >= min_time"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun min_time () Int)\n(declare-fun bus_id () Int)\n(assert\n (let (($x360 (>= min_time 0)))\n(let (($x372 (>= bus_id 0)))\n(let (($x104 (and $x372 $x360)))\n(let (($x59 (and $x360 (> bus_id 0))))\n(xor $x59 $x104))))))\n(check-sat)\n",
+            "model": "(define-fun min_time () Int\n  0)\n(define-fun bus_id () Int\n  0)"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:baseline:0": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression",
+        "arg_types": {
+          "expr": "str"
+        },
+        "return_type": "str"
+      },
+      "gold": [
+        [
+          "PrefixOf('(', expr)",
+          "Contains(expr, ')')",
+          "Length(expr) >= 2"
+        ],
+        "Contains(expr, ret)"
+      ],
+      "candidate": [
+        [
+          "Length(expr) >= 2"
+        ],
+        "Length(ret) == Length(expr) - 2"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun expr () String)\n(assert\n (let ((?x104 (str.len expr)))\n(let (($x235 (>= ?x104 2)))\n(let (($x329 (and $x235)))\n(let (($x338 (and (str.prefixof \"(\" expr) (str.contains expr \")\") $x235)))\n(xor $x338 $x329))))))\n(check-sat)\n",
+            "model": "(define-fun expr () String\n  \"AB\")"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:2": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression",
+        "arg_types": {
+          "expr": "str"
+        },
+        "return_type": "str"
+      },
+      "gold": [
+        [
+          "PrefixOf('(', expr)",
+          "Contains(expr, ')')",
+          "Length(expr) >= 2"
+        ],
+        "Contains(expr, ret)"
+      ],
+      "candidate": [
+        [],
+        "ret == ret"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun expr () String)\n(assert\n (let (($x338 (>= (str.len expr) 2)))\n(let (($x329 (and (str.prefixof \"(\" expr) (str.contains expr \")\") $x338)))\n(xor $x329 and))))\n(check-sat)\n",
+            "model": "(define-fun expr () String\n  \"A\")"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:3": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression",
+        "arg_types": {
+          "expr": "str"
+        },
+        "return_type": "str"
+      },
+      "gold": [
+        [
+          "PrefixOf('(', expr)",
+          "Contains(expr, ')')",
+          "Length(expr) >= 2"
+        ],
+        "Contains(expr, ret)"
+      ],
+      "candidate": [
+        [
+          "Length(expr) > 0"
+        ],
+        "Contains(expr, ret)"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun expr () String)\n(assert\n (let (($x800 (and (> (str.len expr) 0))))\n(let ((?x338 (str.len expr)))\n(let (($x329 (>= ?x338 2)))\n(let (($x360 (and (str.prefixof \"(\" expr) (str.contains expr \")\") $x329)))\n(xor $x360 $x800))))))\n(check-sat)\n",
+            "model": "(define-fun expr () String\n  \"A\")"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:4": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression",
+        "arg_types": {
+          "expr": "str"
+        },
+        "return_type": "str"
+      },
+      "gold": [
+        [
+          "PrefixOf('(', expr)",
+          "Contains(expr, ')')",
+          "Length(expr) >= 2"
+        ],
+        "Contains(expr, ret)"
+      ],
+      "candidate": [
+        [],
+        "ret == expr"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun expr () String)\n(assert\n (let (($x360 (>= (str.len expr) 2)))\n(let (($x452 (and (str.prefixof \"(\" expr) (str.contains expr \")\") $x360)))\n(xor $x452 and))))\n(check-sat)\n",
+            "model": "(define-fun expr () String\n  \"A\")"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input",
+        "arg_types": {
+          "lines": "List[str]"
+        },
+        "return_type": "Tuple[int, int, str]"
+      },
+      "gold": [
+        [
+          "Length(lines) > 0"
+        ],
+        "And(ret[0] == Length(lines[0]), ret[1] == Length(lines), Length(ret[2]) == Length(lines[0]) * Length(lines))"
+      ],
+      "candidate": [
+        [],
+        "ret == ret"
+      ],
+      "direct": {
+        "status": "unclassified",
+        "reason": "translation_error",
+        "error": "Non-sequence passed as a sequence",
+        "lexical_diagnostic": "ok",
+        "checks": {}
+      },
+      "typed": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun lines () (Seq String))\n(assert\n (let (($x104 (and (> (seq.len lines) 0))))\n(xor $x104 and)))\n(check-sat)\n",
+            "model": "(define-fun lines () (Seq String)\n  (as seq.empty (Seq String)))"
+          }
+        }
+      },
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:baseline:0": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column",
+        "arg_types": {
+          "identifier": "str"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "Length(identifier) == 3",
+          "ForAll([k], Implies(And(0 <= k, k < Length(identifier)), Or(identifier[k] == Char('L'), identifier[k] == Char('R'))))"
+        ],
+        "And(0 <= ret, ret <= 7)"
+      ],
+      "candidate": [
+        [
+          "Length(identifier) == 7"
+        ],
+        "And(0 <= ret, ret <= 7)"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun identifier () String)\n(assert\n (let ((?x12 (str.len identifier)))\n(let (($x329 (= ?x12 7)))\n(let (($x452 (and $x329)))\n(let (($x3077 (forall ((k Int) )(let (($x523 (or (= (seq.nth identifier k) (_ Char 76)) (= (seq.nth identifier k) (_ Char 82)))))\n(=> (and (>= k 0) (< k (str.len identifier))) $x523)))\n))\n(let (($x221 (= ?x12 3)))\n(let (($x310 (and $x221 $x3077)))\n(xor $x310 $x452))))))))\n(check-sat)\n",
+            "model": "(define-fun identifier () String\n  \"RLR\")\n(define-fun seq.nth_u ((x!0 String) (x!1 Int)) Unicode\n  (ite (and (= x!0 \"RLR\") (= x!1 0)) (_ Char 66)\n  (ite (and (= x!0 \"RLR\") (= x!1 2)) (_ Char 67)\n  (ite (and (= x!0 \"RLR\") (= x!1 1)) (_ Char 69)\n    (_ Char 65)))))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:3": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column",
+        "arg_types": {
+          "identifier": "str"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "Length(identifier) == 3",
+          "ForAll([k], Implies(And(0 <= k, k < Length(identifier)), Or(identifier[k] == Char('L'), identifier[k] == Char('R'))))"
+        ],
+        "And(0 <= ret, ret <= 7)"
+      ],
+      "candidate": [
+        [],
+        "And(ret >= 0, ret <= 7)"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun identifier () String)\n(assert\n (let (($x1322 (forall ((k Int) )(let (($x235 (or (= (seq.nth identifier k) (_ Char 76)) (= (seq.nth identifier k) (_ Char 82)))))\n(=> (and (>= k 0) (< k (str.len identifier))) $x235)))\n))\n(let ((?x2804 (str.len identifier)))\n(let (($x51 (= ?x2804 3)))\n(let (($x49 (and $x51 $x1322)))\n(xor $x49 and))))))\n(check-sat)\n",
+            "model": "(define-fun identifier () String\n  \"\")\n(define-fun seq.nth_u ((x!0 String) (x!1 Int)) Unicode\n  (_ Char 65))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:baseline:0": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column",
+        "arg_types": {
+          "identifier": "str"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "Length(identifier) == 3",
+          "ForAll([k], Implies(And(0 <= k, k < Length(identifier)), Or(identifier[k] == Char('L'), identifier[k] == Char('R'))))"
+        ],
+        "And(0 <= ret, ret <= 7)"
+      ],
+      "candidate": [
+        [],
+        "ret == 0"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun identifier () String)\n(assert\n (let (($x416 (forall ((k Int) )(let (($x60 (or (= (seq.nth identifier k) (_ Char 76)) (= (seq.nth identifier k) (_ Char 82)))))\n(=> (and (>= k 0) (< k (str.len identifier))) $x60)))\n))\n(let ((?x104 (str.len identifier)))\n(let (($x338 (= ?x104 3)))\n(let (($x372 (and $x338 $x416)))\n(xor $x372 and))))))\n(check-sat)\n",
+            "model": "(define-fun identifier () String\n  \"\")\n(define-fun seq.nth_u ((x!0 String) (x!1 Int)) Unicode\n  (_ Char 65))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:1": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column",
+        "arg_types": {
+          "identifier": "str"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "Length(identifier) == 3",
+          "ForAll([k], Implies(And(0 <= k, k < Length(identifier)), Or(identifier[k] == Char('L'), identifier[k] == Char('R'))))"
+        ],
+        "And(0 <= ret, ret <= 7)"
+      ],
+      "candidate": [
+        [
+          "Length(identifier) >= 1"
+        ],
+        "ret == 1"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun identifier () String)\n(assert\n (let ((?x221 (str.len identifier)))\n(let (($x3067 (>= ?x221 1)))\n(let (($x60 (and $x3067)))\n(let (($x53 (forall ((k Int) )(let (($x312 (or (= (seq.nth identifier k) (_ Char 76)) (= (seq.nth identifier k) (_ Char 82)))))\n(=> (and (>= k 0) (< k (str.len identifier))) $x312)))\n))\n(let (($x243 (= ?x221 3)))\n(let (($x365 (and $x243 $x53)))\n(xor $x365 $x60))))))))\n(check-sat)\n",
+            "model": "(define-fun identifier () String\n  \"A\")\n(define-fun seq.nth_u ((x!0 String) (x!1 Int)) Unicode\n  (_ Char 66))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:2": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column",
+        "arg_types": {
+          "identifier": "str"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "Length(identifier) == 3",
+          "ForAll([k], Implies(And(0 <= k, k < Length(identifier)), Or(identifier[k] == Char('L'), identifier[k] == Char('R'))))"
+        ],
+        "And(0 <= ret, ret <= 7)"
+      ],
+      "candidate": [
+        [],
+        "ret == ret"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun identifier () String)\n(assert\n (let (($x40 (forall ((k Int) )(let (($x12 (or (= (seq.nth identifier k) (_ Char 76)) (= (seq.nth identifier k) (_ Char 82)))))\n(=> (and (>= k 0) (< k (str.len identifier))) $x12)))\n))\n(let ((?x452 (str.len identifier)))\n(let (($x546 (= ?x452 3)))\n(let (($x51 (and $x546 $x40)))\n(xor $x51 and))))))\n(check-sat)\n",
+            "model": "(define-fun identifier () String\n  \"\")\n(define-fun seq.nth_u ((x!0 String) (x!1 Int)) Unicode\n  (_ Char 65))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve",
+        "arg_types": {
+          "puzzle_input": "List[int]",
+          "preamble_length": "int"
+        },
+        "return_type": "Optional[Tuple[int, int]]"
+      },
+      "gold": [
+        [
+          "Length(puzzle_input) > preamble_length",
+          "preamble_length > 0"
+        ],
+        "Or(And(Length(ret) == 0, ForAll([k], Implies(And(preamble_length <= k, k < Length(puzzle_input)), Exists([i], And(0 <= i, i < preamble_length, Exists([j], And(0 <= j, j < preamble_length, i != j, puzzle_input[k - preamble_length + i] + puzzle_input[k - preamble_length + j] == puzzle_input[k]))))))), And(Not(Length(ret) == 0), preamble_length <= ret[0], ret[0] < Length(puzzle_input), ret[1] == puzzle_input[ret[0]], Not(Exists([i], And(0 <= i, i < preamble_length, Exists([j], And(0 <= j, j < preamble_length, i != j, puzzle_input[ret[0] - preamble_length + i] + puzzle_input[ret[0] - preamble_length + j] == ret[1]))))), ForAll([k], Implies(And(preamble_length <= k, k < ret[0]), Exists([i], And(0 <= i, i < preamble_length, Exists([j], And(0 <= j, j < preamble_length, i != j, puzzle_input[k - preamble_length + i] + puzzle_input[k - preamble_length + j] == puzzle_input[k]))))))))"
+      ],
+      "candidate": [
+        [],
+        "ret == ret"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun preamble_length () Int)\n(declare-fun puzzle_input () (Seq Int))\n(assert\n (let (($x523 (and (> (seq.len puzzle_input) preamble_length) (> preamble_length 0))))\n(xor $x523 and)))\n(check-sat)\n",
+            "model": "(define-fun preamble_length () Int\n  0)\n(define-fun puzzle_input () (Seq Int)\n  (seq.unit 2))"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:baseline:0": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration",
+        "arg_types": {
+          "self_start": "int",
+          "self_end": "int"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "self_end >= self_start"
+        ],
+        "ret == self_end - self_start + 1"
+      ],
+      "candidate": [
+        [],
+        "ret == self_end - self_start + 1"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "pre_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun self_start () Int)\n(declare-fun self_end () Int)\n(assert\n (let (($x452 (>= self_end self_start)))\n(let (($x360 (and $x452)))\n(xor $x360 and))))\n(check-sat)\n",
+            "model": "(define-fun self_end () Int\n  (- 1))\n(define-fun self_start () Int\n  0)"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    },
+    "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:baseline:0": {
+      "case": {
+        "benchmark_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration",
+        "arg_types": {
+          "self_start": "int",
+          "self_end": "int"
+        },
+        "return_type": "int"
+      },
+      "gold": [
+        [
+          "self_end >= self_start"
+        ],
+        "ret == self_end - self_start + 1"
+      ],
+      "candidate": [
+        [
+          "self_start <= self_end"
+        ],
+        "ret == self_end - self_start"
+      ],
+      "direct": {
+        "status": "non_equivalent",
+        "reason": "post_xor_sat",
+        "lexical_diagnostic": "ok",
+        "checks": {
+          "pre_xor": {
+            "status": "unsat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun self_end () Int)\n(declare-fun self_start () Int)\n(assert\n (let (($x523 (<= self_start self_end)))\n(let (($x416 (and $x523)))\n(let (($x360 (>= self_end self_start)))\n(let (($x372 (and $x360)))\n(xor $x372 $x416))))))\n(check-sat)\n"
+          },
+          "post_xor_on_common_domain": {
+            "status": "sat",
+            "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun self_start () Int)\n(declare-fun self_end () Int)\n(declare-fun ret () Int)\n(assert\n (let ((?x235 (- self_end self_start)))\n(let (($x1798 (= ret ?x235)))\n(let (($x500 (= ret (+ ?x235 1))))\n(let (($x416 (and (<= self_start self_end))))\n(let (($x372 (and (>= self_end self_start))))\n(and $x372 $x416 (xor $x500 $x1798))))))))\n(check-sat)\n",
+            "model": "(define-fun self_start () Int\n  0)\n(define-fun self_end () Int\n  0)\n(define-fun ret () Int\n  1)"
+          }
+        }
+      },
+      "typed": null,
+      "csv": null
+    }
+  }
+}

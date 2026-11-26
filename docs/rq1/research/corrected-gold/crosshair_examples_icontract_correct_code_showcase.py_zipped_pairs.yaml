@@ -1,0 +1,12 @@
+benchmark_id: crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs
+qualname: zipped_pairs
+signature: 'zipped_pairs(x: List[T]) -> List[Tuple[T, T]]'
+arg_types:
+  x: List[T]
+return_type: List[Tuple[T, T]]
+in_fragment: true
+provenance: stronger-lifted-behaviour
+original_gold_sha256: 24fdaff3d09b2fd18e8ecf7f0a433285d39b7fd799ad74ca240d03bb596a389c
+reference_pre: []
+reference_post: And(Length(ret) == max(0, Length(x) - 1), ForAll([k], Implies(And(0 <= k, k < Length(ret)),
+  And(Length(ret[k]) == 2, ret[k][0] == x[k], ret[k][1] == x[k + 1]))))

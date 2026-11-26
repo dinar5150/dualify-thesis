@@ -1,0 +1,12 @@
+benchmark_id: crosshair_examples::PEP316::correct_code::arith.py::swap
+qualname: swap
+signature: 'swap(things: Tuple[int, int]) -> Tuple[int, int]'
+arg_types:
+  things: Tuple[int, int]
+return_type: Tuple[int, int]
+in_fragment: true
+provenance: type-shape
+original_gold_sha256: f9cec96e149e83dd5f31cf6aa923fcbcd0499a17abdd81c6377fd6d6182c2927
+reference_pre:
+- Length(things) == 2
+reference_post: And(Length(ret) == 2, ret[0] == things[1], ret[1] == things[0])

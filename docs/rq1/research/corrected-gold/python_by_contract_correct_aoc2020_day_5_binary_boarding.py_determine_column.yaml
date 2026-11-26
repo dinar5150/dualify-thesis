@@ -1,0 +1,16 @@
+benchmark_id: python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column
+qualname: determine_column
+signature: 'determine_column(identifier: str) -> int'
+arg_types:
+  identifier: str
+return_type: int
+in_fragment: true
+provenance: stronger-lifted-behaviour
+original_gold_sha256: b57176e3d82b838e9194dc62b4d16130c3489c69d0b5cafdc841d77718d381f5
+reference_pre:
+- Length(identifier) == 3
+- Or(identifier[0] == 'L', identifier[0] == 'R')
+- Or(identifier[1] == 'L', identifier[1] == 'R')
+- Or(identifier[2] == 'L', identifier[2] == 'R')
+reference_post: ret == If(identifier[0] == 'R', 4, 0) + If(identifier[1] == 'R', 2, 0) + If(identifier[2]
+  == 'R', 1, 0)

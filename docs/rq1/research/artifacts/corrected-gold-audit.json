@@ -1,0 +1,4832 @@
+{
+  "inputs": {
+    "tasks": 10,
+    "archived_finals": 100,
+    "archive_path": "docs/rq1/artifacts/dev-2026-11-22-vpn.tar.gz",
+    "archive_sha256": "1ba56e39431a62dfde4b3b5057ed6ebba5c47b65af6aadc1c19d43f2bb88f74c",
+    "canonical_id_to_author_contracts": {
+      "crosshair_examples::PEP316::correct_code::arith.py::swap": [
+        {
+          "kind": "post",
+          "style": "pep316",
+          "raw": "_[0] == things[1]"
+        },
+        {
+          "kind": "post",
+          "style": "pep316",
+          "raw": "_[1] == things[0]"
+        }
+      ],
+      "crosshair_examples::deal::correct_code::average.py::average": [
+        {
+          "kind": "pre",
+          "style": "deal",
+          "decorator": "deal.pre",
+          "raw": "len(numbers) > 0"
+        },
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "deal.ensure",
+          "raw": "min(numbers) <= result <= max(numbers)"
+        }
+      ],
+      "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column": [
+        {
+          "kind": "pre",
+          "style": "icontract",
+          "decorator": "require",
+          "raw": "all((',' in line for line in lines))"
+        },
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "result == [line.split(',')[0] for line in lines]"
+        }
+      ],
+      "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs": [
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "len(result) == max(0, len(x) - 1)"
+        }
+      ],
+      "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure": [
+        {
+          "kind": "pre",
+          "style": "icontract",
+          "decorator": "require",
+          "raw": "min_time >= 0"
+        },
+        {
+          "kind": "pre",
+          "style": "icontract",
+          "decorator": "require",
+          "raw": "bus_id > 0"
+        },
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "result >= min_time"
+        },
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "result < min_time + bus_id"
+        },
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "min_time != 0 or result == 0"
+        }
+      ],
+      "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression": [
+        {
+          "kind": "pre",
+          "style": "icontract",
+          "decorator": "require",
+          "raw": "re.match('^\\\\(.+\\\\)', expr)"
+        },
+        {
+          "kind": "pre",
+          "style": "icontract",
+          "decorator": "require",
+          "raw": "expr.count('(') == expr.count(')')"
+        },
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "result in expr"
+        }
+      ],
+      "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input": [
+        {
+          "kind": "pre",
+          "style": "icontract",
+          "decorator": "require",
+          "raw": "all((len(line) == len(lines[0]) for line in lines))"
+        },
+        {
+          "kind": "pre",
+          "style": "icontract",
+          "decorator": "require",
+          "raw": "len(lines) > 0"
+        },
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "result[0] * result[1] == len(result[2])"
+        }
+      ],
+      "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column": [
+        {
+          "kind": "pre",
+          "style": "icontract",
+          "decorator": "require",
+          "raw": "re.match('^[LR]{3}\\\\Z', identifier)"
+        },
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "0 <= result <= 127"
+        }
+      ],
+      "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve": [
+        {
+          "kind": "pre",
+          "style": "icontract",
+          "decorator": "require",
+          "raw": "len(puzzle_input) > preamble_length"
+        },
+        {
+          "kind": "pre",
+          "style": "icontract",
+          "decorator": "require",
+          "raw": "all((number >= 0 for number in puzzle_input))"
+        },
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "not result or result[1] in puzzle_input"
+        },
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "not result or result[1] not in [sum(t) for t in combinations(puzzle_input[result[0] - preamble_length:result[0]], 2)]"
+        }
+      ],
+      "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration": [
+        {
+          "kind": "post",
+          "style": "icontract",
+          "decorator": "ensure",
+          "raw": "result > 0"
+        }
+      ]
+    },
+    "z3_version": "4.16.0.0",
+    "native_timeout_ms": 5000
+  },
+  "references": {
+    "crosshair_examples::PEP316::correct_code::arith.py::swap": {
+      "kind": "type-shape",
+      "overlay_path": "docs/rq1/research/corrected-gold/crosshair_examples_PEP316_correct_code_arith.py_swap.yaml",
+      "overlay_sha256": "d18472578a66a4ea8eca52180bc0a29615a7bf2364a6abf9be6b7913db1a3341",
+      "frozen_gold_path": "benchmark/lifted/crosshair_examples_PEP316_correct_code_arith.py_swap.yaml",
+      "frozen_gold_sha256": "f9cec96e149e83dd5f31cf6aa923fcbcd0499a17abdd81c6377fd6d6182c2927",
+      "helper_id": null,
+      "native_original_self": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "native_corrected_self": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "native_between_references": {
+        "status": "non_equivalent",
+        "reason": "case_pre_code",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "sat",
+          "pre_code_implies_pre_spec": "unsat"
+        }
+      },
+      "ground_translation": "native",
+      "ground_observations": [
+        {
+          "inputs": {
+            "things": [
+              2,
+              1
+            ]
+          },
+          "output": [
+            1,
+            2,
+            0
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "false"
+          }
+        },
+        {
+          "inputs": {
+            "things": [
+              2,
+              1
+            ]
+          },
+          "output": [
+            1,
+            2
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "things": [
+              2,
+              1,
+              3
+            ]
+          },
+          "output": [
+            1,
+            2
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "false",
+            "post": "true"
+          }
+        }
+      ]
+    },
+    "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs": {
+      "kind": "stronger-lifted-behaviour",
+      "overlay_path": "docs/rq1/research/corrected-gold/crosshair_examples_icontract_correct_code_showcase.py_zipped_pairs.yaml",
+      "overlay_sha256": "6533ca0e37f2ef51ad0b72255ef71845c48dac5bc1c463ce4f8f16081ddb55e2",
+      "frozen_gold_path": "benchmark/lifted/crosshair_examples_icontract_correct_code_showcase.py_zipped_pairs.yaml",
+      "frozen_gold_sha256": "24fdaff3d09b2fd18e8ecf7f0a433285d39b7fd799ad74ca240d03bb596a389c",
+      "helper_id": "crosshair_examples::icontract::correct_code::showcase.py::zip_exact",
+      "native_original_self": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "native_corrected_self": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "native_between_references": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "ground_translation": "native",
+      "ground_observations": [
+        {
+          "inputs": {
+            "x": []
+          },
+          "output": [],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "x": [
+              1
+            ]
+          },
+          "output": [],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "x": [
+              1,
+              2
+            ]
+          },
+          "output": [
+            [
+              1,
+              2
+            ]
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "x": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "x": [
+              2,
+              2,
+              -1
+            ]
+          },
+          "output": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              -1
+            ]
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "x": [
+              1,
+              2
+            ]
+          },
+          "output": [
+            [
+              2,
+              1
+            ]
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "false"
+          }
+        }
+      ]
+    },
+    "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input": {
+      "kind": "restore-author-domain",
+      "overlay_path": "docs/rq1/research/corrected-gold/python_by_contract_correct_aoc2020_day_3_toboggan_trajectory.py_parse_input.yaml",
+      "overlay_sha256": "1fd4716bb53327124893ee1626444c77083bb370a1af8229dd06b57acb61991f",
+      "frozen_gold_path": "benchmark/lifted/python_by_contract_correct_aoc2020_day_3_toboggan_trajectory.py_parse_input.yaml",
+      "frozen_gold_sha256": "fcaa6a5a541952e634ffc3d083cf5c4e79a50a24f79b62f100598a8e473c4172",
+      "helper_id": null,
+      "native_original_self": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "native_corrected_self": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "native_between_references": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "ground_translation": "typed_tuple",
+      "ground_observations": [
+        {
+          "inputs": {
+            "lines": [
+              "..",
+              "##"
+            ]
+          },
+          "output": [
+            2,
+            2,
+            "..##"
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "lines": [
+              "..",
+              "#"
+            ]
+          },
+          "output": [
+            2,
+            2,
+            "..#"
+          ],
+          "original": {
+            "pre": "true",
+            "post": "false"
+          },
+          "corrected": {
+            "pre": "false",
+            "post": "false"
+          }
+        },
+        {
+          "inputs": {
+            "lines": [
+              "",
+              ""
+            ]
+          },
+          "output": [
+            0,
+            2,
+            ""
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        }
+      ],
+      "typed_self_xor": {
+        "pre": {
+          "status": "unsat"
+        },
+        "post_on_pre": {
+          "status": "unsat"
+        }
+      }
+    },
+    "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column": {
+      "kind": "stronger-lifted-behaviour",
+      "overlay_path": "docs/rq1/research/corrected-gold/python_by_contract_correct_aoc2020_day_5_binary_boarding.py_determine_column.yaml",
+      "overlay_sha256": "32db5b58c3be982b4388f242aeb0399acf5c1c196894f9ff3b1f398501c950ee",
+      "frozen_gold_path": "benchmark/lifted/python_by_contract_correct_aoc2020_day_5_binary_boarding.py_determine_column.yaml",
+      "frozen_gold_sha256": "b57176e3d82b838e9194dc62b4d16130c3489c69d0b5cafdc841d77718d381f5",
+      "helper_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::apply",
+      "native_original_self": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "native_corrected_self": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "native_between_references": {
+        "status": "non_equivalent",
+        "reason": "case_post_code",
+        "counterexample": {
+          "identifier": "RRR"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "sat",
+          "code_post_implies_spec_post": "unsat"
+        }
+      },
+      "ground_translation": "native",
+      "ground_observations": [
+        {
+          "inputs": {
+            "identifier": "LLL"
+          },
+          "output": 0,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "LLR"
+          },
+          "output": 1,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "LRL"
+          },
+          "output": 2,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "LRR"
+          },
+          "output": 3,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "RLL"
+          },
+          "output": 4,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "RLR"
+          },
+          "output": 5,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "RRL"
+          },
+          "output": 6,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "RRR"
+          },
+          "output": 7,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "LRR"
+          },
+          "output": 0,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "false"
+          }
+        }
+      ]
+    },
+    "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve": {
+      "kind": "lifted-body-resolution-of-source-conflict",
+      "overlay_path": "docs/rq1/research/corrected-gold/python_by_contract_correct_aoc2020_day_9_encoding_error.py_solve.yaml",
+      "overlay_sha256": "0d1763c5b65e9c183a5172c751f15d64820283d158b208794d29ec533fc0085c",
+      "frozen_gold_path": "benchmark/lifted/python_by_contract_correct_aoc2020_day_9_encoding_error.py_solve.yaml",
+      "frozen_gold_sha256": "a329f00f48ce539cad3dfd8d65956c255b97435b1215d3d4462e2b0f12431e91",
+      "helper_id": null,
+      "native_original_self": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "native_corrected_self": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "native_between_references": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "ground_translation": "native",
+      "ground_observations": [
+        {
+          "inputs": {
+            "puzzle_input": [
+              5,
+              5,
+              10
+            ],
+            "preamble_length": 2
+          },
+          "output": [
+            2,
+            10
+          ],
+          "original": {
+            "pre": "true",
+            "post": "false"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "puzzle_input": [
+              3,
+              7,
+              10
+            ],
+            "preamble_length": 2
+          },
+          "output": null,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "puzzle_input": [
+              3,
+              7,
+              10,
+              20
+            ],
+            "preamble_length": 2
+          },
+          "output": [
+            3,
+            20
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "puzzle_input": [
+              -1,
+              2,
+              1
+            ],
+            "preamble_length": 2
+          },
+          "output": null,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "true"
+          }
+        },
+        {
+          "inputs": {
+            "puzzle_input": [
+              5,
+              5,
+              10
+            ],
+            "preamble_length": 2
+          },
+          "output": null,
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "false"
+          }
+        },
+        {
+          "inputs": {
+            "puzzle_input": [
+              3,
+              7,
+              11
+            ],
+            "preamble_length": 2
+          },
+          "output": [
+            2,
+            11,
+            0
+          ],
+          "original": {
+            "pre": "true",
+            "post": "true"
+          },
+          "corrected": {
+            "pre": "true",
+            "post": "false"
+          }
+        }
+      ]
+    }
+  },
+  "summary": {
+    "all": {
+      "original_native": {
+        "equivalent": 13,
+        "non_equivalent": 67,
+        "inconclusive": 10,
+        "unclassified": 10
+      },
+      "transcription_only_native": {
+        "equivalent": 13,
+        "non_equivalent": 67,
+        "inconclusive": 10,
+        "unclassified": 10
+      },
+      "overlay_native": {
+        "non_equivalent": 67,
+        "inconclusive": 20,
+        "equivalent": 3,
+        "unclassified": 10
+      }
+    },
+    "edited": {
+      "original_native": {
+        "equivalent": 10,
+        "non_equivalent": 30,
+        "unclassified": 10
+      },
+      "transcription_only_native": {
+        "equivalent": 10,
+        "non_equivalent": 30,
+        "unclassified": 10
+      },
+      "overlay_native": {
+        "non_equivalent": 30,
+        "inconclusive": 10,
+        "unclassified": 10
+      }
+    },
+    "spec_treatment": {
+      "original_native": {
+        "equivalent": 4,
+        "non_equivalent": 28,
+        "inconclusive": 4,
+        "unclassified": 4
+      },
+      "transcription_only_native": {
+        "equivalent": 4,
+        "non_equivalent": 28,
+        "inconclusive": 4,
+        "unclassified": 4
+      },
+      "overlay_native": {
+        "non_equivalent": 28,
+        "inconclusive": 8,
+        "unclassified": 4
+      }
+    },
+    "code_treatment": {
+      "original_native": {
+        "equivalent": 6,
+        "non_equivalent": 26,
+        "inconclusive": 4,
+        "unclassified": 4
+      },
+      "transcription_only_native": {
+        "equivalent": 6,
+        "non_equivalent": 26,
+        "inconclusive": 4,
+        "unclassified": 4
+      },
+      "overlay_native": {
+        "non_equivalent": 26,
+        "inconclusive": 8,
+        "equivalent": 2,
+        "unclassified": 4
+      }
+    }
+  },
+  "confirmed_coverage": {
+    "spec": {
+      "original_native": {
+        "task_count": 10,
+        "tasks_with_confirmed_success": 1,
+        "confirmed_pass_at_k": {
+          "1": 0.1,
+          "2": 0.1,
+          "4": 0.1
+        }
+      },
+      "overlay_native": {
+        "task_count": 10,
+        "tasks_with_confirmed_success": 0,
+        "confirmed_pass_at_k": {
+          "1": 0.0,
+          "2": 0.0,
+          "4": 0.0
+        }
+      }
+    },
+    "code": {
+      "original_native": {
+        "task_count": 10,
+        "tasks_with_confirmed_success": 2,
+        "confirmed_pass_at_k": {
+          "1": 0.15,
+          "2": 0.18333333333333335,
+          "4": 0.2
+        }
+      },
+      "overlay_native": {
+        "task_count": 10,
+        "tasks_with_confirmed_success": 1,
+        "confirmed_pass_at_k": {
+          "1": 0.05,
+          "2": 0.08333333333333334,
+          "4": 0.1
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:baseline:0",
+      "edited": true,
+      "channel": "code",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "And(ret[0] == things[1], ret[1] == things[0])"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "independent_control": {
+        "pre_xor_with_type_shape": {
+          "status": "unsat"
+        },
+        "post_xor_with_type_shape": {
+          "status": "unsat"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:treatment:1",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "And(ret[0] == things[1], ret[1] == things[0])"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "independent_control": {
+        "pre_xor_with_type_shape": {
+          "status": "unsat"
+        },
+        "post_xor_with_type_shape": {
+          "status": "unsat"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:treatment:2",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "And(ret[0] == things[1], ret[1] == things[0])"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "independent_control": {
+        "pre_xor_with_type_shape": {
+          "status": "unsat"
+        },
+        "post_xor_with_type_shape": {
+          "status": "unsat"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:treatment:3",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "And(ret[0] == things[1], ret[1] == things[0])"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "independent_control": {
+        "pre_xor_with_type_shape": {
+          "status": "unsat"
+        },
+        "post_xor_with_type_shape": {
+          "status": "unsat"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:code:treatment:4",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "And(ret[0] == things[1], ret[1] == things[0])"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "independent_control": {
+        "pre_xor_with_type_shape": {
+          "status": "unsat"
+        },
+        "post_xor_with_type_shape": {
+          "status": "unsat"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:spec:baseline:0",
+      "edited": true,
+      "channel": "spec",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "And(ret[0] == things[1], ret[1] == things[0])"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "independent_control": {
+        "pre_xor_with_type_shape": {
+          "status": "unsat"
+        },
+        "post_xor_with_type_shape": {
+          "status": "unsat"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:spec:treatment:1",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "And(ret[0] == things[1], ret[1] == things[0])"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "independent_control": {
+        "pre_xor_with_type_shape": {
+          "status": "unsat"
+        },
+        "post_xor_with_type_shape": {
+          "status": "unsat"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:spec:treatment:2",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "And(ret[0] == things[1], ret[1] == things[0])"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "independent_control": {
+        "pre_xor_with_type_shape": {
+          "status": "unsat"
+        },
+        "post_xor_with_type_shape": {
+          "status": "unsat"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:spec:treatment:3",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "And(ret[0] == things[1], ret[1] == things[0])"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "independent_control": {
+        "pre_xor_with_type_shape": {
+          "status": "unsat"
+        },
+        "post_xor_with_type_shape": {
+          "status": "unsat"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::PEP316::correct_code::arith.py::swap:spec:treatment:4",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "And(ret[0] == things[1], ret[1] == things[0])"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "things": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unsat"
+        }
+      },
+      "independent_control": {
+        "pre_xor_with_type_shape": {
+          "status": "unsat"
+        },
+        "post_xor_with_type_shape": {
+          "status": "unsat"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:code:baseline:0",
+      "edited": false,
+      "channel": "code",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:code:treatment:1",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:code:treatment:2",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:code:treatment:3",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:code:treatment:4",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:spec:baseline:0",
+      "edited": false,
+      "channel": "spec",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:spec:treatment:1",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:spec:treatment:2",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:spec:treatment:3",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::deal::correct_code::average.py::average:spec:treatment:4",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:baseline:0",
+      "edited": false,
+      "channel": "code",
+      "arm": "baseline",
+      "final": {
+        "pre": [
+          "ForAll([i], Implies(0 <= i, And(i < Length(lines), Contains(lines[i], ','))))"
+        ],
+        "post": "Length(ret) == Length(lines)"
+      },
+      "archived_status": "inconclusive",
+      "original_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "transcription_only_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:treatment:1",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "ForAll([i], Implies(0 <= i, And(i < Length(lines), Contains(lines[i], ','))))"
+        ],
+        "post": "Length(ret) == Length(lines)"
+      },
+      "archived_status": "inconclusive",
+      "original_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "transcription_only_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:treatment:2",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "ForAll([i], Implies(0 <= i, And(i < Length(lines), Contains(lines[i], ','))))"
+        ],
+        "post": "Length(ret) == Length(lines)"
+      },
+      "archived_status": "inconclusive",
+      "original_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "transcription_only_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:treatment:3",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "ForAll([i], Implies(0 <= i, And(i < Length(lines), Contains(lines[i], ','))))"
+        ],
+        "post": "Length(ret) == Length(lines)"
+      },
+      "archived_status": "inconclusive",
+      "original_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "transcription_only_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:code:treatment:4",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "ForAll([i], Implies(0 <= i, And(i < Length(lines), Contains(lines[i], ','))))"
+        ],
+        "post": "Length(ret) == Length(lines)"
+      },
+      "archived_status": "inconclusive",
+      "original_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "transcription_only_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:baseline:0",
+      "edited": false,
+      "channel": "spec",
+      "arm": "baseline",
+      "final": {
+        "pre": [
+          "ForAll([i], Implies(And(0 <= i, i < Length(lines)), Contains(lines[i], ',')))"
+        ],
+        "post": "Length(ret) == Length(lines)"
+      },
+      "archived_status": "inconclusive",
+      "original_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "transcription_only_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:1",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "ForAll([i], Implies(And(0 <= i, i < Length(lines)), Contains(lines[i], ',')))"
+        ],
+        "post": "Length(ret) == Length(lines)"
+      },
+      "archived_status": "inconclusive",
+      "original_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "transcription_only_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:2",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "ForAll([i], Implies(And(0 <= i, i < Length(lines)), Contains(lines[i], ',')))"
+        ],
+        "post": "Length(ret) == Length(lines)"
+      },
+      "archived_status": "inconclusive",
+      "original_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "transcription_only_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:3",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "inconclusive",
+      "original_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "transcription_only_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column:spec:treatment:4",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "inconclusive",
+      "original_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      },
+      "transcription_only_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown"
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:baseline:0",
+      "edited": true,
+      "channel": "code",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "independent_control": {
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          [
+            2,
+            1
+          ]
+        ],
+        "overlay": {
+          "pre": "true",
+          "post": "false"
+        },
+        "candidate": {
+          "pre": "true",
+          "post": "true"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:treatment:1",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "independent_control": {
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          [
+            2,
+            1
+          ]
+        ],
+        "overlay": {
+          "pre": "true",
+          "post": "false"
+        },
+        "candidate": {
+          "pre": "true",
+          "post": "true"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:treatment:2",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "independent_control": {
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          [
+            2,
+            1
+          ]
+        ],
+        "overlay": {
+          "pre": "true",
+          "post": "false"
+        },
+        "candidate": {
+          "pre": "true",
+          "post": "true"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:treatment:3",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "independent_control": {
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          [
+            2,
+            1
+          ]
+        ],
+        "overlay": {
+          "pre": "true",
+          "post": "false"
+        },
+        "candidate": {
+          "pre": "true",
+          "post": "true"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:code:treatment:4",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "independent_control": {
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          [
+            2,
+            1
+          ]
+        ],
+        "overlay": {
+          "pre": "true",
+          "post": "false"
+        },
+        "candidate": {
+          "pre": "true",
+          "post": "true"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:baseline:0",
+      "edited": true,
+      "channel": "spec",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "independent_control": {
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          [
+            2,
+            1
+          ]
+        ],
+        "overlay": {
+          "pre": "true",
+          "post": "false"
+        },
+        "candidate": {
+          "pre": "true",
+          "post": "true"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:1",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "Length(ret) == Length(x)"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code",
+        "counterexample": {
+          "x": "Unit(4)"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "sat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code",
+        "counterexample": {
+          "x": "Unit(4)"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "sat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "independent_control": {
+        "input": [
+          1
+        ],
+        "output": [],
+        "overlay": {
+          "pre": "true",
+          "post": "true"
+        },
+        "candidate": {
+          "pre": "true",
+          "post": "false"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:2",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "Length(ret) == Length(x) - 1"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "sat",
+          "code_post_implies_spec_post": "unsat"
+        }
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "sat",
+          "code_post_implies_spec_post": "unsat"
+        }
+      },
+      "independent_control": {
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          [
+            2,
+            1
+          ]
+        ],
+        "overlay": {
+          "pre": "true",
+          "post": "false"
+        },
+        "candidate": {
+          "pre": "true",
+          "post": "true"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:3",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "Length(x) >= 0"
+        ],
+        "post": "Length(ret) == Length(x)"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code",
+        "counterexample": {
+          "x": "Unit(4)"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "sat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code",
+        "counterexample": {
+          "x": "Unit(4)"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "sat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "independent_control": {
+        "input": [
+          1
+        ],
+        "output": [],
+        "overlay": {
+          "pre": "true",
+          "post": "true"
+        },
+        "candidate": {
+          "pre": "true",
+          "post": "false"
+        }
+      }
+    },
+    {
+      "slot_id": "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs:spec:treatment:4",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "inconclusive",
+        "reason": "solver_unknown",
+        "counterexample": null,
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "unknown"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_spec",
+        "counterexample": {
+          "x": "Empty(Seq(Int))"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "unsat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "unsat",
+          "post_mismatch_check": "sat",
+          "spec_post_implies_code_post": "unsat",
+          "code_post_implies_spec_post": "sat"
+        }
+      },
+      "independent_control": {
+        "input": [
+          1,
+          2
+        ],
+        "output": [
+          [
+            2,
+            1
+          ]
+        ],
+        "overlay": {
+          "pre": "true",
+          "post": "false"
+        },
+        "candidate": {
+          "pre": "true",
+          "post": "true"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:baseline:0",
+      "edited": false,
+      "channel": "code",
+      "arm": "baseline",
+      "final": {
+        "pre": [
+          "bus_id > 0",
+          "min_time >= 0"
+        ],
+        "post": "And(ret >= min_time, ret % bus_id == 0, ret - min_time < bus_id)"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch"
+      },
+      "overlay_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch"
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:1",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "bus_id > 0"
+        ],
+        "post": "And(ret >= min_time, ret % bus_id == 0, ret - min_time < bus_id)"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:2",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "bus_id > 0"
+        ],
+        "post": "If(min_time % bus_id == 0, ret == min_time, ret == min_time - min_time % bus_id + bus_id)"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:3",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "bus_id > 0",
+          "min_time >= 0"
+        ],
+        "post": "And(ret >= min_time, ret % bus_id == 0, ret - min_time < bus_id)"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch"
+      },
+      "overlay_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch"
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:code:treatment:4",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "bus_id > 0",
+          "min_time >= 0"
+        ],
+        "post": "And(ret >= min_time, ret % bus_id == 0, ret - min_time < bus_id)"
+      },
+      "archived_status": "equivalent",
+      "original_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch"
+      },
+      "overlay_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch"
+      },
+      "transcription_only_native": {
+        "status": "equivalent",
+        "reason": "equivalent_no_mismatch"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:baseline:0",
+      "edited": false,
+      "channel": "spec",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret >= min_time"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:treatment:1",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret >= min_time"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:treatment:2",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "bus_id >= 0",
+          "min_time >= 0"
+        ],
+        "post": "ret >= min_time"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:treatment:3",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret >= min_time"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure:spec:treatment:4",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret >= min_time"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:baseline:0",
+      "edited": false,
+      "channel": "code",
+      "arm": "baseline",
+      "final": {
+        "pre": [
+          "Length(expr) >= 2"
+        ],
+        "post": "Length(ret) == Length(expr) - 2"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:1",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "Length(expr) >= 2"
+        ],
+        "post": "Length(ret) == Length(expr) - 2"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:2",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:3",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "Length(expr) > 0"
+        ],
+        "post": "Contains(expr, ret)"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:code:treatment:4",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == expr"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:spec:baseline:0",
+      "edited": false,
+      "channel": "spec",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:spec:treatment:1",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:spec:treatment:2",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:spec:treatment:3",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression:spec:treatment:4",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:baseline:0",
+      "edited": true,
+      "channel": "code",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "unclassified",
+      "original_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "overlay_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "transcription_only_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "independent_control": {
+        "input": [],
+        "witness": "candidate_accepts_gold_rejected_input",
+        "original": {
+          "status": "sat"
+        },
+        "overlay": {
+          "status": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:1",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "unclassified",
+      "original_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "overlay_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "transcription_only_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "independent_control": {
+        "input": [],
+        "witness": "candidate_accepts_gold_rejected_input",
+        "original": {
+          "status": "sat"
+        },
+        "overlay": {
+          "status": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:2",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "unclassified",
+      "original_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "overlay_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "transcription_only_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "independent_control": {
+        "input": [],
+        "witness": "candidate_accepts_gold_rejected_input",
+        "original": {
+          "status": "sat"
+        },
+        "overlay": {
+          "status": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:3",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "unclassified",
+      "original_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "overlay_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "transcription_only_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "independent_control": {
+        "input": [],
+        "witness": "candidate_accepts_gold_rejected_input",
+        "original": {
+          "status": "sat"
+        },
+        "overlay": {
+          "status": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:code:treatment:4",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "unclassified",
+      "original_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "overlay_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "transcription_only_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "independent_control": {
+        "input": [],
+        "witness": "candidate_accepts_gold_rejected_input",
+        "original": {
+          "status": "sat"
+        },
+        "overlay": {
+          "status": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:baseline:0",
+      "edited": true,
+      "channel": "spec",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "unclassified",
+      "original_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "overlay_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "transcription_only_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "independent_control": {
+        "input": [],
+        "witness": "candidate_accepts_gold_rejected_input",
+        "original": {
+          "status": "sat"
+        },
+        "overlay": {
+          "status": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:1",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "unclassified",
+      "original_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "overlay_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "transcription_only_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "independent_control": {
+        "input": [],
+        "witness": "candidate_accepts_gold_rejected_input",
+        "original": {
+          "status": "sat"
+        },
+        "overlay": {
+          "status": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:2",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "unclassified",
+      "original_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "overlay_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "transcription_only_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "independent_control": {
+        "input": [],
+        "witness": "candidate_accepts_gold_rejected_input",
+        "original": {
+          "status": "sat"
+        },
+        "overlay": {
+          "status": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:3",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "unclassified",
+      "original_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "overlay_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "transcription_only_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "independent_control": {
+        "input": [],
+        "witness": "candidate_accepts_gold_rejected_input",
+        "original": {
+          "status": "sat"
+        },
+        "overlay": {
+          "status": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input:spec:treatment:4",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "unclassified",
+      "original_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "overlay_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "transcription_only_native": {
+        "status": "unclassified",
+        "reason": "formula_parse_error: Non-sequence passed as a sequence",
+        "counterexample": null,
+        "solver_status": null
+      },
+      "independent_control": {
+        "input": [],
+        "witness": "candidate_accepts_gold_rejected_input",
+        "original": {
+          "status": "sat"
+        },
+        "overlay": {
+          "status": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:baseline:0",
+      "edited": true,
+      "channel": "code",
+      "arm": "baseline",
+      "final": {
+        "pre": [
+          "Length(identifier) == 7"
+        ],
+        "post": "And(0 <= ret, ret <= 7)"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_code",
+        "counterexample": {
+          "identifier": "RLR"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "sat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_code",
+        "counterexample": {
+          "identifier": "LRL"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "sat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_code",
+        "counterexample": {
+          "identifier": "RLR"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "sat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:1",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "Length(identifier) == 7"
+        ],
+        "post": "And(0 <= ret, ret <= 7)"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_code",
+        "counterexample": {
+          "identifier": "RLR"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "sat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_code",
+        "counterexample": {
+          "identifier": "LRL"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "sat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_code",
+        "counterexample": {
+          "identifier": "RLR"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "sat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:2",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "Length(identifier) == 7"
+        ],
+        "post": "And(0 <= ret, ret <= 7)"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_code",
+        "counterexample": {
+          "identifier": "RLR"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "sat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_code",
+        "counterexample": {
+          "identifier": "LRL"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "sat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_code",
+        "counterexample": {
+          "identifier": "RLR"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "sat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:3",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "And(ret >= 0, ret <= 7)"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": "B"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:code:treatment:4",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "And(ret >= 0, ret <= 7)"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": "B"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:baseline:0",
+      "edited": true,
+      "channel": "spec",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == 0"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": "C"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:1",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "Length(identifier) >= 1"
+        ],
+        "post": "ret == 1"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": "A"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": "A"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": "A"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:2",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": "A"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:3",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == 0"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": "C"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column:spec:treatment:4",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": "A"
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "identifier": ""
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:baseline:0",
+      "edited": true,
+      "channel": "code",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:treatment:1",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:treatment:2",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:treatment:3",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:code:treatment:4",
+      "edited": true,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:spec:baseline:0",
+      "edited": true,
+      "channel": "spec",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:spec:treatment:1",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:spec:treatment:2",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:spec:treatment:3",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve:spec:treatment:4",
+      "edited": true,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == ret"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec",
+        "counterexample": {
+          "puzzle_input": "Empty(Seq(Int))",
+          "preamble_length": 0
+        },
+        "solver_status": {
+          "pre_mismatch_check": "sat",
+          "pre_spec_implies_pre_code": "unsat",
+          "pre_code_implies_pre_spec": "sat"
+        }
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:baseline:0",
+      "edited": false,
+      "channel": "code",
+      "arm": "baseline",
+      "final": {
+        "pre": [],
+        "post": "ret == self_end - self_start + 1"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:treatment:1",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == self_end - self_start + 1"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:treatment:2",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == self_end - self_start + 1"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:treatment:3",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == self_end - self_start + 1"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:code:treatment:4",
+      "edited": false,
+      "channel": "code",
+      "arm": "treatment",
+      "final": {
+        "pre": [],
+        "post": "ret == self_end - self_start + 1"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_pre_spec"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:baseline:0",
+      "edited": false,
+      "channel": "spec",
+      "arm": "baseline",
+      "final": {
+        "pre": [
+          "self_start <= self_end"
+        ],
+        "post": "ret == self_end - self_start"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:treatment:1",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "self_start <= self_end"
+        ],
+        "post": "ret == self_end - self_start"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:treatment:2",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "self_start <= self_end"
+        ],
+        "post": "ret == self_end - self_start"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:treatment:3",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "self_start <= self_end"
+        ],
+        "post": "ret == self_end - self_start"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      }
+    },
+    {
+      "slot_id": "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration:spec:treatment:4",
+      "edited": false,
+      "channel": "spec",
+      "arm": "treatment",
+      "final": {
+        "pre": [
+          "self_start <= self_end"
+        ],
+        "post": "ret == self_end - self_start"
+      },
+      "archived_status": "non_equivalent",
+      "original_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      },
+      "overlay_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      },
+      "transcription_only_native": {
+        "status": "non_equivalent",
+        "reason": "case_post_code"
+      }
+    }
+  ]
+}

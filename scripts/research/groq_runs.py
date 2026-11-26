@@ -16,6 +16,21 @@ QWEN = "qwen/qwen3.8-27b"
 OSS = "openai/gpt-oss-20b"
 
 
+def request_body(
+    model: str, prompt: str, temperature: float, history: tuple[dict[str, str], ...],
+    max_completion_tokens: int,
+) -> dict:
+    return {
+        "model": model,
+        "messages": [*history, {"role": "user", "content": prompt}],
+        "temperature": temperature,
+        "top_p": 1,
+        "max_completion_tokens": max_completion_tokens,
+        "reasoning_effort": "none" if model == QWEN else "low",
+        "response_format": {"type": "json_object"},
+    }
+
+
 class Groq:
     def __init__(self, output: Path, env: Path | None, interval: float = 3) -> None:
         if env:
@@ -38,17 +53,11 @@ class Groq:
     def call(
         self, slot: str, model: str, prompt: str, temperature: float,
         history: tuple[dict[str, str], ...] = (),
+        *,
+        max_completion_tokens: int = 768,
     ) -> dict:
         path = self.output / f"{slot}.json"
-        body = {
-            "model": model,
-            "messages": [*history, {"role": "user", "content": prompt}],
-            "temperature": temperature,
-            "top_p": 1,
-            "max_completion_tokens": 768,
-            "reasoning_effort": "none" if model == QWEN else "low",
-            "response_format": {"type": "json_object"},
-        }
+        body = request_body(model, prompt, temperature, history, max_completion_tokens)
         model_name = model.replace("/", "-")
         with (self.state / f"{model_name}.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
@@ -89,13 +98,19 @@ class Groq:
             if remaining.isdigit() and int(remaining) < 1600:
                 next_post = max(next_post, time.time() + reset + 2)
             if response.status_code == 429:
+                quota = re.search(r"\b(TPD|RPD|TPM|RPM|ITPM|OTPM)\b", response.text)
+                if quota:
+                    attempts[-1]["quota"] = quota[1]
                 _write(attempt_path, attempts)
                 delay = response.headers.get("Retry-After", "")
                 wait = float(delay) if delay.isdigit() else 0
                 next_post = max(next_post, time.time() + max(wait, reset, 1) + 2)
                 pace_path.write_text(str(next_post))
                 if not 0 < wait <= 60:
-                    raise RuntimeError(f"Groq quota HTTP 429 at {path.stem}, retry-after={delay}")
+                    category = quota[1] if quota else "unspecified"
+                    raise RuntimeError(
+                        f"Groq HTTP 429 ({category}) at {path.stem}, retry-after={delay}"
+                    )
                 if retry < 3:
                     continue
                 raise RuntimeError(f"Groq quota HTTP 429 after retries at {path.stem}")

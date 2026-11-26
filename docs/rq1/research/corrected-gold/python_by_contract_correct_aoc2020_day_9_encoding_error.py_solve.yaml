@@ -1,0 +1,24 @@
+benchmark_id: python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve
+qualname: solve
+signature: 'solve(puzzle_input: List[int], preamble_length: int) -> Optional[Tuple[int, int]]'
+arg_types:
+  puzzle_input: List[int]
+  preamble_length: int
+return_type: Optional[Tuple[int, int]]
+in_fragment: true
+provenance: lifted-body-resolution-of-source-conflict
+original_gold_sha256: a329f00f48ce539cad3dfd8d65956c255b97435b1215d3d4462e2b0f12431e91
+reference_pre:
+- Length(puzzle_input) > preamble_length
+- preamble_length > 0
+reference_post: Or(And(Length(ret) == 0, ForAll([k], Implies(And(preamble_length <= k, k < Length(puzzle_input)),
+  Exists([i, j], And(0 <= i, i < preamble_length, 0 <= j, j < preamble_length, puzzle_input[k - preamble_length
+  + i] != puzzle_input[k - preamble_length + j], puzzle_input[k - preamble_length + i] + puzzle_input[k
+  - preamble_length + j] == puzzle_input[k]))))), And(Length(ret) == 2, preamble_length <= ret[0],
+  ret[0] < Length(puzzle_input), ret[1] == puzzle_input[ret[0]], Not(Exists([i, j], And(0 <= i, i
+  < preamble_length, 0 <= j, j < preamble_length, puzzle_input[ret[0] - preamble_length + i] != puzzle_input[ret[0]
+  - preamble_length + j], puzzle_input[ret[0] - preamble_length + i] + puzzle_input[ret[0] - preamble_length
+  + j] == puzzle_input[ret[0]]))), ForAll([k], Implies(And(preamble_length <= k, k < ret[0]), Exists([i,
+  j], And(0 <= i, i < preamble_length, 0 <= j, j < preamble_length, puzzle_input[k - preamble_length
+  + i] != puzzle_input[k - preamble_length + j], puzzle_input[k - preamble_length + i] + puzzle_input[k
+  - preamble_length + j] == puzzle_input[k]))))))

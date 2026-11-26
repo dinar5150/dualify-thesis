@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import tarfile
 from collections import Counter
 from dataclasses import dataclass
@@ -37,6 +36,19 @@ class Terms:
     candidate_post: z3.BoolRef
 
 
+class IndexedTuple(z3.DatatypeRef):
+    """Z3 tuple whose DSL indexing resolves to a typed field projection."""
+
+    def __getitem__(self, index: int) -> z3.ExprRef:
+        if type(index) is not int:
+            raise ValueError("Mixed tuple index must be an integer literal")
+        sort = self.sort()
+        width = sort.constructor(0).arity()
+        if not -width <= index < width:
+            raise ValueError(f"Mixed tuple index {index} out of range")
+        return sort.accessor(0, index % width)(self)
+
+
 def query(expression: z3.BoolRef, timeout: int = TIMEOUT_MS) -> STATUS:
     solver = z3.Solver()
     solver.set(timeout=timeout)
@@ -63,20 +75,16 @@ def translate(
     scope = {name: native._make_var(name, sort) for name, sort in case.arg_types.items()}
     scope["ret"] = native._make_var("ret", case.return_type)
     if typed_tuple:
-        if case.return_type != "Tuple[int, int, str]":
+        if "".join(case.return_type.split()).lower() != "tuple[int,int,str]":
             raise ValueError("Tuple ablation applies only to the DEV mixed tuple signature")
-        sort, _, projections = z3.TupleSort(
+        sort, _, _ = z3.TupleSort(
             "ParseInputResult", [z3.IntSort(), z3.IntSort(), z3.StringSort()],
         )
-        scope["ret"] = z3.Const("ret", sort)
-        for i, projection in enumerate(projections):
-            scope[f"_tuple_component_{i}"] = projection(scope["ret"])
+        result = z3.Const("ret", sort)
+        scope["ret"] = IndexedTuple(result.as_ast(), result.ctx)
 
     def canonical(expression: str) -> str:
-        expression = native._canonicalize_expression(expression, case.benchmark_id)
-        if typed_tuple:
-            expression = re.sub(r"\bret\[([012])\]", r"_tuple_component_\1", expression)
-        return expression
+        return native._canonicalize_expression(expression, case.benchmark_id)
 
     gold_pre = [canonical(formula) for formula in gold[0]]
     candidate_pre = [canonical(formula) for formula in candidate[0]]
@@ -274,7 +282,7 @@ def controls() -> list[dict[str, Any]]:
     return rows
 
 
-def model_mismatches() -> list[dict[str, Any]]:
+def model_mismatches(*, include_model_values: bool = False) -> list[dict[str, Any]]:
     x, y = z3.Ints("x y")
     xs = z3.Const("xs", z3.SeqSort(z3.IntSort()))
     s = z3.String("s")
@@ -296,12 +304,21 @@ def model_mismatches() -> list[dict[str, Any]]:
         if isinstance(python_value, float):
             # Avoid Z3Py casting a non-integer literal to the Int sort.
             translated = z3.ToReal(translated)
-        rows.append({
+        observation = {
             "name": name, "formula": formula, "smt": translated.sexpr(),
             "facts": [fact.sexpr() for fact in facts], "python_value": python_value,
             "smt_agrees_with_python": query(z3.And(*facts, translated == python_value)),
             "smt_disagrees_with_python": query(z3.And(*facts, translated != python_value)),
-        })
+        }
+        if include_model_values:
+            solver = z3.Solver()
+            solver.set(timeout=TIMEOUT_MS)
+            solver.add(*facts)
+            if solver.check() == z3.sat:
+                observation["one_smt_model_value"] = (
+                    solver.model().eval(translated, model_completion=True).sexpr()
+                )
+        rows.append(observation)
     rows.append({
         "name": "unsupported_operation",
         "native": native_outcome(
@@ -422,7 +439,8 @@ def unfold_csv_at_length_one(
                         for child in expression.children()))
     if not z3.is_quantifier(expression):
         return expression
-    assert expression.is_forall() and expression.num_vars() == 1
+    if not expression.is_forall() or expression.num_vars() != 1:
+        raise ValueError("CSV witness requires a universal quantifier with a single index")
     index = z3.FreshInt("index")
     body = expression.body()
     outside = z3.And(index != 0, z3.Not(z3.substitute_vars(body, index)))
@@ -430,10 +448,13 @@ def unfold_csv_at_length_one(
     outside_queries.append({"smt": outside.sexpr(), "result": outside_result})
     if outside_result["status"] == "unsat":
         return z3.substitute_vars(body, z3.IntVal(0))
-    # A violating index proves the universal false on this concrete input.
+    # A fixed index violating the body for all interpretations proves the
+    # universal false, even if the outside query could not be decided.
     at_length = z3.substitute_vars(body, z3.IntVal(1))
-    assert query(at_length)["status"] == "unsat"
-    outside_queries.append({"smt": at_length.sexpr(), "result": query(at_length)})
+    at_length_result = query(at_length)
+    outside_queries.append({"smt": at_length.sexpr(), "result": at_length_result})
+    if at_length_result["status"] != "unsat":
+        raise ValueError("CSV witness could not discharge its outside index obligation")
     return z3.BoolVal(False)
 
 
