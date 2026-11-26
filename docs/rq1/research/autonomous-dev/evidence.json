@@ -1,0 +1,1304 @@
+{
+  "cases": {
+    "crosshair_examples::PEP316::correct_code::arith.py::swap": {
+      "task": "swap",
+      "author_corpus_file": "PEP316/correct_code/arith.py",
+      "author_function_id": "PEP316/correct_code/arith.py:swap:14",
+      "author_pre_annotations": [],
+      "author_post_annotations": [
+        "_[0] == things[1]",
+        "_[1] == things[0]"
+      ],
+      "reference_sort": "historical",
+      "input_observations": {},
+      "controls": [
+        {
+          "inputs": {
+            "things": [
+              2,
+              1
+            ]
+          },
+          "python": {
+            "return": [
+              1,
+              2
+            ]
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "things": [
+              2,
+              1,
+              3
+            ]
+          },
+          "python": {
+            "return": [
+              1,
+              2
+            ]
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        }
+      ]
+    },
+    "crosshair_examples::deal::correct_code::average.py::average": {
+      "task": "average",
+      "author_corpus_file": "deal/correct_code/average.py",
+      "author_function_id": "deal/correct_code/average.py:average:8",
+      "author_pre_annotations": [
+        "len(numbers) > 0"
+      ],
+      "author_post_annotations": [
+        "min(numbers) <= result <= max(numbers)"
+      ],
+      "reference_sort": "historical",
+      "input_observations": {},
+      "controls": [
+        {
+          "inputs": {
+            "numbers": [
+              0.0,
+              2.0
+            ]
+          },
+          "python": {
+            "return": 1.0
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            0.0,
+            3.0
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true",
+              "false"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true",
+              "false"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "numbers": []
+          },
+          "python": {
+            "exception": "ZeroDivisionError",
+            "message": "division by zero"
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "false",
+            "post": []
+          },
+          "corrected": {
+            "pre": "false",
+            "post": []
+          }
+        }
+      ]
+    },
+    "crosshair_examples::icontract::correct_code::showcase.py::csv_first_column": {
+      "task": "csv_first_column",
+      "author_corpus_file": "icontract/correct_code/showcase.py",
+      "author_function_id": "icontract/correct_code/showcase.py:csv_first_column:45",
+      "author_pre_annotations": [
+        "all((',' in line for line in lines))"
+      ],
+      "author_post_annotations": [
+        "result == [line.split(',')[0] for line in lines]"
+      ],
+      "reference_sort": "historical",
+      "input_observations": {},
+      "controls": [
+        {
+          "inputs": {
+            "lines": [
+              "a,b,c",
+              ",x",
+              "a,"
+            ]
+          },
+          "python": {
+            "return": [
+              "a",
+              "",
+              "a"
+            ]
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            [
+              "a,b",
+              "",
+              "a"
+            ]
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true",
+              "false"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "false"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "lines": []
+          },
+          "python": {
+            "return": []
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "lines": [
+              "abc"
+            ]
+          },
+          "python": {
+            "exception": "ValueError",
+            "message": "substring not found"
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "false",
+            "post": []
+          },
+          "corrected": {
+            "pre": "false",
+            "post": []
+          }
+        }
+      ]
+    },
+    "crosshair_examples::icontract::correct_code::showcase.py::zipped_pairs": {
+      "task": "zipped_pairs",
+      "author_corpus_file": "icontract/correct_code/showcase.py",
+      "author_function_id": "icontract/correct_code/showcase.py:zipped_pairs:56",
+      "author_pre_annotations": [],
+      "author_post_annotations": [
+        "len(result) == max(0, len(x) - 1)"
+      ],
+      "reference_sort": "historical",
+      "input_observations": {
+        "original_code_missing_dependency": "zip_exact"
+      },
+      "controls": [
+        {
+          "inputs": {
+            "x": []
+          },
+          "python": {
+            "return": []
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "x": [
+              1
+            ]
+          },
+          "python": {
+            "return": []
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "x": [
+              1,
+              2,
+              3
+            ]
+          },
+          "python": {
+            "return": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          }
+        }
+      ]
+    },
+    "python_by_contract::correct::aoc2020::day_13_shuttle_search.py::next_departure": {
+      "task": "next_departure",
+      "author_corpus_file": "correct/aoc2020/day_13_shuttle_search.py",
+      "author_function_id": "correct/aoc2020/day_13_shuttle_search.py:next_departure:18",
+      "author_pre_annotations": [
+        "min_time >= 0",
+        "bus_id > 0"
+      ],
+      "author_post_annotations": [
+        "result >= min_time",
+        "result < min_time + bus_id",
+        "min_time != 0 or result == 0"
+      ],
+      "reference_sort": "historical",
+      "input_observations": {},
+      "controls": [
+        {
+          "inputs": {
+            "bus_id": 7,
+            "min_time": 0
+          },
+          "python": {
+            "return": 0
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "bus_id": 7,
+            "min_time": 14
+          },
+          "python": {
+            "return": 14
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "bus_id": 7,
+            "min_time": 15
+          },
+          "python": {
+            "return": 21
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            15
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true",
+              "false"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "false"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "bus_id": 7,
+            "min_time": -1
+          },
+          "python": {
+            "return": 0
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "false",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "false",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "bus_id": 0,
+            "min_time": 1
+          },
+          "python": {
+            "exception": "ZeroDivisionError",
+            "message": "division by zero"
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "false",
+            "post": []
+          },
+          "corrected": {
+            "pre": "false",
+            "post": []
+          }
+        }
+      ]
+    },
+    "python_by_contract::correct::aoc2020::day_18_operation_order.py::extract_expression": {
+      "task": "extract_expression",
+      "author_corpus_file": "correct/aoc2020/day_18_operation_order.py",
+      "author_function_id": "correct/aoc2020/day_18_operation_order.py:extract_expression:37",
+      "author_pre_annotations": [
+        "re.match('^\\\\(.+\\\\)', expr)",
+        "expr.count('(') == expr.count(')')"
+      ],
+      "author_post_annotations": [
+        "result in expr"
+      ],
+      "reference_sort": "historical",
+      "input_observations": {},
+      "controls": [
+        {
+          "inputs": {
+            "expr": "(a)"
+          },
+          "python": {
+            "return": "a"
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            "(a)"
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "expr": "((a))tail"
+          },
+          "python": {
+            "return": "(a)"
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "expr": "(()"
+          },
+          "python": {
+            "exception": "Exception",
+            "message": "I should never end up here!"
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": []
+          },
+          "corrected": {
+            "pre": "true",
+            "post": []
+          }
+        },
+        {
+          "inputs": {
+            "expr": "()x"
+          },
+          "python": {
+            "return": ""
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "expr": "(a\n)"
+          },
+          "python": {
+            "return": "a\n"
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        }
+      ]
+    },
+    "python_by_contract::correct::aoc2020::day_3_toboggan_trajectory.py::parse_input": {
+      "task": "parse_input",
+      "author_corpus_file": "correct/aoc2020/day_3_toboggan_trajectory.py",
+      "author_function_id": "correct/aoc2020/day_3_toboggan_trajectory.py:parse_input:29",
+      "author_pre_annotations": [
+        "all((len(line) == len(lines[0]) for line in lines))",
+        "len(lines) > 0"
+      ],
+      "author_post_annotations": [
+        "result[0] * result[1] == len(result[2])"
+      ],
+      "reference_sort": "typed mixed tuple",
+      "input_observations": {},
+      "controls": [
+        {
+          "inputs": {
+            "lines": [
+              "..",
+              "#"
+            ]
+          },
+          "python": {
+            "return": [
+              2,
+              2,
+              "..#"
+            ]
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "false"
+            ]
+          },
+          "corrected": {
+            "pre": "false",
+            "post": [
+              "false"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "lines": [
+              "..",
+              "##"
+            ]
+          },
+          "python": {
+            "return": [
+              2,
+              2,
+              "..##"
+            ]
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            [
+              2,
+              2,
+              "...."
+            ]
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "lines": [
+              "",
+              ""
+            ]
+          },
+          "python": {
+            "return": [
+              0,
+              2,
+              ""
+            ]
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "lines": []
+          },
+          "python": {
+            "exception": "IndexError",
+            "message": "list index out of range"
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "false",
+            "post": []
+          },
+          "corrected": {
+            "pre": "false",
+            "post": []
+          }
+        }
+      ]
+    },
+    "python_by_contract::correct::aoc2020::day_5_binary_boarding.py::determine_column": {
+      "task": "determine_column",
+      "author_corpus_file": "correct/aoc2020/day_5_binary_boarding.py",
+      "author_function_id": "correct/aoc2020/day_5_binary_boarding.py:determine_column:82",
+      "author_pre_annotations": [
+        "re.match('^[LR]{3}\\\\Z', identifier)"
+      ],
+      "author_post_annotations": [
+        "0 <= result <= 127"
+      ],
+      "reference_sort": "historical",
+      "input_observations": {
+        "original_code_missing_dependency": "apply"
+      },
+      "controls": [
+        {
+          "inputs": {
+            "identifier": "LLL"
+          },
+          "python": {
+            "return": 0
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "LLR"
+          },
+          "python": {
+            "return": 1
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "LRL"
+          },
+          "python": {
+            "return": 2
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "LRR"
+          },
+          "python": {
+            "return": 3
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            0
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "RLL"
+          },
+          "python": {
+            "return": 4
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "RLR"
+          },
+          "python": {
+            "return": 5
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "RRL"
+          },
+          "python": {
+            "return": 6
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "RRR"
+          },
+          "python": {
+            "return": 7
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "identifier": "LL"
+          },
+          "python": {
+            "exception": "AssertionError",
+            "message": "The last step should have completely defined the column."
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "false",
+            "post": []
+          },
+          "corrected": {
+            "pre": "false",
+            "post": []
+          }
+        }
+      ]
+    },
+    "python_by_contract::correct::aoc2020::day_9_encoding_error.py::solve": {
+      "task": "solve",
+      "author_corpus_file": "correct/aoc2020/day_9_encoding_error.py",
+      "author_function_id": "correct/aoc2020/day_9_encoding_error.py:solve:19",
+      "author_pre_annotations": [
+        "len(puzzle_input) > preamble_length",
+        "all((number >= 0 for number in puzzle_input))"
+      ],
+      "author_post_annotations": [
+        "not result or result[1] in puzzle_input",
+        "not result or result[1] not in [sum(t) for t in combinations(puzzle_input[result[0] - preamble_length:result[0]], 2)]"
+      ],
+      "reference_sort": "historical",
+      "input_observations": {},
+      "controls": [
+        {
+          "inputs": {
+            "puzzle_input": [
+              5,
+              5,
+              10
+            ],
+            "preamble_length": 2
+          },
+          "python": {
+            "return": [
+              2,
+              10
+            ]
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            null,
+            [
+              2,
+              10,
+              99
+            ]
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "false",
+              "true",
+              "false"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "false",
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "puzzle_input": [
+              3,
+              7,
+              10
+            ],
+            "preamble_length": 2
+          },
+          "python": {
+            "return": null
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "puzzle_input": [
+              3,
+              7,
+              10,
+              20
+            ],
+            "preamble_length": 2
+          },
+          "python": {
+            "return": [
+              3,
+              20
+            ]
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            [
+              3,
+              20,
+              99
+            ]
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "puzzle_input": [
+              -1,
+              2,
+              1
+            ],
+            "preamble_length": 2
+          },
+          "python": {
+            "return": null
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "false",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "puzzle_input": [
+              4,
+              7,
+              9
+            ],
+            "preamble_length": 0
+          },
+          "python": {
+            "return": [
+              0,
+              4
+            ]
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "false",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "false",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "puzzle_input": [
+              4,
+              7,
+              9
+            ],
+            "preamble_length": -1
+          },
+          "python": {
+            "return": [
+              -1,
+              9
+            ]
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "false",
+            "post": [
+              "undecided"
+            ]
+          },
+          "corrected": {
+            "pre": "false",
+            "post": [
+              "undecided"
+            ]
+          }
+        }
+      ]
+    },
+    "python_by_contract::correct::ethz_eprog_2019::exercise_05::problem_04.py::Entry::duration": {
+      "task": "duration",
+      "author_corpus_file": "correct/ethz_eprog_2019/exercise_05/problem_04.py",
+      "author_function_id": "correct/ethz_eprog_2019/exercise_05/problem_04.py:Entry.duration:75",
+      "author_pre_annotations": [],
+      "author_post_annotations": [
+        "result > 0"
+      ],
+      "reference_sort": "historical",
+      "input_observations": {},
+      "controls": [
+        {
+          "inputs": {
+            "self_start": 7,
+            "self_end": 7
+          },
+          "python": {
+            "return": 1
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [
+            0
+          ],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true",
+              "false"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true",
+              "false"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "self_start": 1,
+            "self_end": 366
+          },
+          "python": {
+            "return": 366
+          },
+          "author_domain": true,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "self_start": 10,
+            "self_end": 8
+          },
+          "python": {
+            "return": -1
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "false",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "false",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "self_start": 0,
+            "self_end": 0
+          },
+          "python": {
+            "return": 1
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "false",
+            "post": [
+              "true"
+            ]
+          }
+        },
+        {
+          "inputs": {
+            "self_start": 360,
+            "self_end": 367
+          },
+          "python": {
+            "return": 8
+          },
+          "author_domain": false,
+          "test_only_comparison_returns": [],
+          "original": {
+            "pre": "true",
+            "post": [
+              "true"
+            ]
+          },
+          "corrected": {
+            "pre": "false",
+            "post": [
+              "true"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

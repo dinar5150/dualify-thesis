@@ -1,0 +1,3 @@
+Compute the column of the seat identified by the ``identifier``.
+
+The column identifier consists of the final three letters of a boarding pass. Start with columns 0 through 7 and read the letters from left to right. L keeps the lower half and R keeps the upper half until one column remains.

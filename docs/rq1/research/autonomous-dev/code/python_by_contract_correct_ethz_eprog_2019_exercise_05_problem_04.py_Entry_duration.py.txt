@@ -1,0 +1,4 @@
+# The lifted arguments come from Entry. Its constructor accepts start and end day numbers from 1 through 366 and requires that the start be on or before the end.
+def duration(self_start: int, self_end: int) -> int:
+    """Compute the duration of the stay."""
+    return self_end - self_start + 1

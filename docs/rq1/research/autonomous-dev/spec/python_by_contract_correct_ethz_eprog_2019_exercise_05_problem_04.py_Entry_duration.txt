@@ -1,0 +1,3 @@
+Compute the duration of the stay.
+
+The start and end are integer day-of-year values of a booking in one year.

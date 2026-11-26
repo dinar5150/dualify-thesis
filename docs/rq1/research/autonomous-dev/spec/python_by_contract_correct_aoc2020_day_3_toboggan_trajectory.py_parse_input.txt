@@ -1,0 +1,3 @@
+Parse the input map given as ``lines`` into width, height, and the flattened map string.
+
+The map is a rectangular grid. The lines run from top to bottom and each row has the same width.

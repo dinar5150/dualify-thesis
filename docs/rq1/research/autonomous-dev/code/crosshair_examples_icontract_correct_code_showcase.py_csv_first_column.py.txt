@@ -1,0 +1,2 @@
+def csv_first_column(lines: List[str]) -> List[str]:
+    return [line[: line.index(",")] for line in lines]

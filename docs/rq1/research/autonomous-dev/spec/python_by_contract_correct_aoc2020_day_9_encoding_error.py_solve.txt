@@ -1,0 +1,3 @@
+Parse the data of the XMAS protocol, ``puzzle_input``, and find a weakness. :return: offset of the number, first number *after* the preamble which uncovers the weakness
+
+After the preamble, each number should be the sum of two different values drawn from the immediately preceding numbers, using a window as long as the preamble. Find the first number after the preamble that breaks this rule.

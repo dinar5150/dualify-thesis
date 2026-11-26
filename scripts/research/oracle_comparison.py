@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 from collections import Counter
+from ctypes import ArgumentError
 from pathlib import Path
 from statistics import mean
 from typing import Any
@@ -32,7 +33,7 @@ from scripts.research.oracle_audit import (
 
 OUTPUT = ROOT / "docs/rq1/research/artifacts/oracle-comparison.json"
 STATUS_COLUMNS = ("historical", "direct", "typed", "experimental")
-TRANSLATION_ERRORS = (z3.Z3Exception, ValueError, TypeError, SyntaxError, NameError)
+TRANSLATION_ERRORS = (z3.Z3Exception, ArgumentError, ValueError, TypeError, SyntaxError, NameError)
 SEMANTIC_DIFFERENCES = {
     "negative_modulus": "SMT div/mod uses a nonnegative Euclidean remainder.",
     "negative_floor_division": "SMT div rounds up for a negative divisor. Python // floors.",

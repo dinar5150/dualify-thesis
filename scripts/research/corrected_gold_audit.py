@@ -13,10 +13,23 @@ from typing import Any
 
 import yaml
 import z3
-from oracle_audit import ARCHIVE, FORMULA, ROOT, Terms, extraction, load_dev, query, translate
 
 from dualify.gold_scoring import _gold_formulas, load_gold_benchmark
 from dualify.phases.p03_smt_checking import CaseSpec, check_equivalence
+
+if __package__:
+    from scripts.research.oracle_audit import (
+        ARCHIVE,
+        FORMULA,
+        ROOT,
+        Terms,
+        extraction,
+        load_dev,
+        query,
+        translate,
+    )
+else:
+    from oracle_audit import ARCHIVE, FORMULA, ROOT, Terms, extraction, load_dev, query, translate
 
 RESEARCH = ROOT / "docs/rq1/research"
 OVERLAY = RESEARCH / "corrected-gold"
@@ -83,11 +96,13 @@ def unroll_ground(expression: z3.BoolRef, limit: int) -> z3.BoolRef:
         variables = [z3.FreshInt("index") for _ in range(expression.num_vars())]
         body = z3.substitute_vars(expression.body(), *reversed(variables))
         if expression.is_forall():
-            assert z3.is_implies(body)
+            if not z3.is_implies(body):
+                raise ValueError("Unrolling requires a guarded universal body")
             guard = body.arg(0)
             combine = z3.And
         else:
-            assert expression.is_exists() and z3.is_and(body)
+            if not expression.is_exists() or not z3.is_and(body):
+                raise ValueError("Unrolling requires a conjunctive existential body")
             guard = z3.And(*[
                 formula
                 for formula in body.children()
@@ -96,7 +111,8 @@ def unroll_ground(expression: z3.BoolRef, limit: int) -> z3.BoolRef:
             ])
             combine = z3.Or
         outside = z3.Or(*(z3.Or(i < 0, i >= limit) for i in variables))
-        assert query(z3.And(guard, outside))["status"] == "unsat", (guard, limit)
+        if query(z3.And(guard, outside))["status"] != "unsat":
+            raise ValueError(f"Unrolling bound {limit} is not implied by {guard}")
         return combine(*(
             unroll_ground(z3.substitute(body, *zip(
                 variables, map(z3.IntVal, indices), strict=True,

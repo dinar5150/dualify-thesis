@@ -1,0 +1,3 @@
+Compute the next departure of ``bus_id`` leaving earliest at ``min_time``.
+
+The buses start departing at timestamp zero. Each bus departs again at regular intervals of as many minutes as its ID. A departure exactly at the earliest time is catchable.
