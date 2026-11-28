@@ -1,6 +1,7 @@
 """Evaluate joint sampling and self-selection on frozen DEV pools without the API."""
 
 import argparse
+import ast
 import json
 import subprocess
 import sys
@@ -11,6 +12,7 @@ from itertools import combinations
 from multiprocessing import get_context
 from multiprocessing.pool import Pool
 from pathlib import Path
+from textwrap import dedent, indent
 
 import z3
 
@@ -44,6 +46,7 @@ from scripts.research.oracle_audit import query, translate
 from scripts.research.oracle_comparison import TRANSLATION_ERRORS
 
 ARCHIVE = Path("docs/rq1/research/artifacts/autonomous-dev-live.tar.gz")
+DIRECT_ARCHIVE = Path("docs/rq1/research/artifacts/joint-spec-sampling.tar.gz")
 DIVERSITY_QUERY_MS = 300
 SOLVER_MEMORY_MB = 512
 
@@ -131,39 +134,94 @@ def _assert_fresh(calls: list[dict]) -> None:
         raise ValueError("Repeated or missing provider response ID")
 
 
-def _read_batch(path: Path, case: dict, cases: dict[str, dict], tokens: int) -> tuple[dict, dict]:
-    entry = json.loads(path.read_text())
-    expected = request_body(
-        QWEN, joint_prompt(case["signature"], case["corrected_spec"]),
-        TEMPERATURE, SYSTEM, tokens,
+def _python_shape(body: object, args: dict[str, str]) -> str | None:
+    if not isinstance(body, str) or not body.strip():
+        return None
+    source = f"def candidate({', '.join(args)}):\n" + indent(dedent(body), "    ")
+    try:
+        parsed = ast.parse(source)
+        compile(parsed, "<candidate>", "exec")
+    except (SyntaxError, ValueError, RecursionError):
+        return None
+    return ast.dump(parsed, include_attributes=False)
+
+
+def _implementation_first(contract: dict) -> bool:
+    fields = list(contract)
+    required = ("python_body", "domain_constraints", "postcondition")
+    return all(field in contract for field in required) and (
+        fields.index("python_body") < min(fields.index(field) for field in required[1:])
     )
+
+
+def _decode_batch(
+    entry: dict, slot_id: str, case: dict, cases: dict[str, dict], tokens: int, *,
+    via_python: bool = False,
+) -> dict:
+    prompt = joint_prompt(case["signature"], case["corrected_spec"], via_python=via_python)
+    expected = request_body(QWEN, prompt, TEMPERATURE, SYSTEM, tokens)
     if entry["request"] != expected:
-        raise ValueError(f"Joint request differs for {path.stem}")
+        raise ValueError(f"Joint request differs for {slot_id}")
     reply = payload(entry["response"])
     raw, selected = parse_batch(reply)
     rows = [
         {"benchmark_id": case["benchmark_id"], "method": "joint8",
-         "slot_id": f"{path.stem}-s{slot + 1}", "raw_candidate": contract,
+         "slot_id": f"{slot_id}-s{slot + 1}", "raw_candidate": contract,
          **prepare(contract, set(case["arg_types"]))}
         for slot, contract in enumerate(raw)
     ]
     supplied = reply.get("candidates")
-    return {
+    batch: dict = {
         "rows": with_infix(rows, "joint8", cases), "selected": selected,
         "candidate_count": len(supplied) if isinstance(supplied, list) else 0,
-    }, entry
+    }
+    if via_python:
+        batch["python_shapes"] = [
+            _python_shape(contract.get("python_body"), case["arg_types"]) for contract in raw
+        ]
+        batch["implementation_first"] = [_implementation_first(contract) for contract in raw]
+    return batch
+
+
+def _read_batch(
+    path: Path, case: dict, cases: dict[str, dict], tokens: int, *,
+    via_python: bool = False,
+) -> tuple[dict, dict]:
+    entry = json.loads(path.read_text())
+    return _decode_batch(entry, path.stem, case, cases, tokens, via_python=via_python), entry
 
 
 def _read_joint(
-    directory: Path, run: int, cases: dict[str, dict], max_output_tokens: int,
+    directory: Path, run: int, cases: dict[str, dict], max_output_tokens: int, *,
+    via_python: bool = False,
 ) -> tuple[dict, list[dict]]:
     pools = {}
     http = []
     for index, (bid, case) in enumerate(cases.items()):
         path = directory / f"{batch_id(run, index)}.json"
-        pools[bid], entry = _read_batch(path, case, cases, max_output_tokens)
+        pools[bid], entry = _read_batch(path, case, cases, max_output_tokens, via_python=via_python)
         http.append(entry)
     return pools, http
+
+
+def _read_direct(cases: dict[str, dict]) -> tuple[dict, dict]:
+    arms = {}
+    with tarfile.open(DIRECT_ARCHIVE) as archive:
+        def read(path: str) -> dict:
+            handle = archive.extractfile(f"joint-spec-sampling/{path}")
+            if handle is None:
+                raise ValueError(f"Missing archive member {path}")
+            return json.load(handle)
+
+        for run in range(RUNS):
+            pools, http = {}, []
+            for index, (bid, case) in enumerate(cases.items()):
+                slot_id = batch_id(run, index)
+                entry = read(f"http/{slot_id}.json")
+                pools[bid] = _decode_batch(entry, slot_id, case, cases, MAX_OUTPUT_TOKENS)
+                http.append(entry)
+            arms[f"joint_r{run}"] = pools, http
+        return arms, read("evaluation.json")
 
 
 def _formula(row: dict) -> tuple[tuple[str, ...], str]:
@@ -208,7 +266,7 @@ def _evaluate(job: tuple[str, Reference, dict, list[dict]]) -> tuple[str, str, d
         pairs[pair_cache[key]] += 1
     hit = [v["status"] == "equivalent" for v in verdicts]
     selected = pool["selected"]
-    return arm, reference.case.benchmark_id, {
+    task_score = {
         "selected": selected, "selected_ok": selected is not None and hit[selected],
         "first_ok": hit[0], "oracle4": any(hit[:4]), "oracle8": any(hit),
         "different_syntax": len(syntax_texts), "pairs": dict(pairs),
@@ -217,6 +275,23 @@ def _evaluate(job: tuple[str, Reference, dict, list[dict]]) -> tuple[str, str, d
         "slots": [{"candidate": row, "verdict": verdict}
                   for row, verdict in zip(rows, verdicts, strict=True)],
     }
+    if "python_shapes" in pool:
+        shapes = pool["python_shapes"]
+        first = pool["implementation_first"]
+        valid_bodies = [shape is not None and ordered for shape, ordered in
+                        zip(shapes, first, strict=True)]
+        task_score.update(
+            python_syntax=sum(shape is not None for shape in shapes),
+            unique_python=len({shape for shape in shapes if shape is not None}),
+            implementation_first=sum(first),
+            paired_oracle8=any(ok and valid for ok, valid in zip(hit, valid_bodies, strict=True)),
+            paired_syntax=sum(row["syntax_ok"] and valid
+                              for row, valid in zip(rows, valid_bodies, strict=True)),
+        )
+        for slot, shape, ordered in zip(task_score["slots"], shapes, first, strict=True):
+            slot["python_syntax_ok"] = shape is not None
+            slot["implementation_first"] = ordered
+    return arm, reference.case.benchmark_id, task_score
 
 
 def _summarize(tasks: dict, http: list[dict]) -> dict:
@@ -227,7 +302,7 @@ def _summarize(tasks: dict, http: list[dict]) -> dict:
         pairs.update(task["pairs"])
     usage = [call["response"].get("usage", {}) for call in http]
     n = len(tasks)
-    return {
+    summary = {
         "n_tasks": n, "n_provider_calls": len(http),
         "http_statuses": dict(Counter(p["status"] for call in http for p in call["posts"])),
         "tokens": {key: sum(row.get(key, 0) for row in usage)
@@ -242,6 +317,14 @@ def _summarize(tasks: dict, http: list[dict]) -> dict:
                             ("oracle4", "oracle8", "first_ok", "selected_ok")},
         "tasks": tasks,
     }
+
+    if all("python_syntax" in task for task in tasks.values()):
+        summary["python"] = {
+            key: sum(task[key] for task in tasks.values())
+            for key in ("python_syntax", "unique_python", "implementation_first",
+                        "paired_oracle8", "paired_syntax")
+        }
+    return summary
 
 
 def _key(row: dict) -> tuple[str, tuple[str, ...], str]:
@@ -259,26 +342,34 @@ def _score_pools(arms: dict, references: dict, verdicts: dict, pool: Pool) -> di
     for arm, bid, score in pool.map(_evaluate, jobs, chunksize=1):
         results[arm][bid] = score
     report = {arm: _summarize(results[arm], http) for arm, (_, http) in arms.items()}
-    independent, _ = arms["independent"]
-    historical = [[r["frozen_status"] == "equivalent" for r in p["rows"]]
-                  for p in independent.values()]
-    report["independent"]["frozen_confirmed_tasks"] = {
-        "first_ok": sum(h[0] for h in historical),
-        "oracle4": sum(any(h[:4]) for h in historical),
-        "oracle8": sum(any(h) for h in historical),
-    }
+    if "independent" in arms:
+        independent, _ = arms["independent"]
+        historical = [[r["frozen_status"] == "equivalent" for r in p["rows"]]
+                      for p in independent.values()]
+        report["independent"]["frozen_confirmed_tasks"] = {
+            "first_ok": sum(h[0] for h in historical),
+            "oracle4": sum(any(h[:4]) for h in historical),
+            "oracle8": sum(any(h) for h in historical),
+        }
     return report
 
 
 def evaluate(
     directory: Path, archive: Path, workers: int, tokens: int, runs: int,
-    prior: Path | None = None,
+    prior: Path | None = None, *, via_python: bool = False,
 ) -> dict:
     cases = {row["benchmark_id"]: row for row in ordered_cases()}
     references = _load_references(load_dev()[0])
-    arms = {"independent": _read_baseline(archive, cases)}
+    known: dict[str, dict] = {}
+    if via_python:
+        arms, known = _read_direct(cases)
+    else:
+        arms = {"independent": _read_baseline(archive, cases)}
+    prefix = "python" if via_python else "joint"
     for run in range(runs):
-        arms[f"joint_r{run}"] = _read_joint(directory, run, cases, tokens)
+        arms[f"{prefix}_r{run}"] = _read_joint(
+            directory, run, cases, tokens, via_python=via_python,
+        )
     _assert_fresh([call for _, traffic in arms.values() for call in traffic])
     # Exact formulas share one adjudication on the same task, regardless of origin.
     unique = {}
@@ -293,7 +384,9 @@ def evaluate(
                     )
     verdicts = {}
     if prior is not None:
-        for section in json.loads(prior.read_text()).values():
+        known = json.loads(prior.read_text())
+    if known:
+        for section in known.values():
             for data in section["tasks"].values():
                 for slot in data["slots"]:
                     candidate, verdict = slot["candidate"], slot["verdict"]
@@ -319,10 +412,11 @@ def main() -> None:
     parser.add_argument("--max-output-tokens", type=int, default=MAX_OUTPUT_TOKENS)
     parser.add_argument("--runs", type=int, choices=(1, 2), default=RUNS)
     parser.add_argument("--reuse-verdicts", type=Path)
+    parser.add_argument("--via-python", action="store_true")
     args = parser.parse_args()
     result = evaluate(
         args.http, args.archive, args.workers, args.max_output_tokens, args.runs,
-        args.reuse_verdicts,
+        args.reuse_verdicts, via_python=args.via_python,
     )
     _write(args.output, result)
     for arm, summary in result.items():
