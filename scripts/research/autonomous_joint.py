@@ -45,13 +45,31 @@ function body for the given signature. Then write its domain_constraints and
 postcondition. Omit repeated signatures and docstrings. Use compact JSON with no
 formatting whitespace and concise bodies so that all eight pairs and the selection fit."""
 
+COUNTEREXAMPLE_CHECK = (
+    "Before emitting each contract, use only the specification and signature to look for an "
+    "allowed input and an output that the contract allows but the specification forbids. "
+    "If you find one, strengthen the formula to rule it out. Try a different formulation of a key "
+    "requirement in later positions. Perform the checks silently and return only the JSON."
+)
 
-def joint_prompt(signature: str, spec: str, *, via_python: bool = False) -> str:
+
+def add_prompt_mode(parser: argparse.ArgumentParser) -> None:
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--via-python", dest="prompt_mode", action="store_const", const="python",
+                      default="direct")
+    mode.add_argument("--counterexample-check", dest="prompt_mode", action="store_const",
+                      const="counterexample")
+
+
+def joint_prompt(signature: str, spec: str, *, prompt_mode: str = "direct") -> str:
     if not RULES.startswith(SINGLE_FORMAT):
         raise ValueError("The compact prompt header changed")
     rules = JOINT_FORMAT + RULES[len(SINGLE_FORMAT):]
-    if via_python:
-        rules += "\n\n" + PYTHON_BRIDGE
+    addendum = {"direct": "", "python": PYTHON_BRIDGE, "counterexample": COUNTEREXAMPLE_CHECK}[
+        prompt_mode
+    ]
+    if addendum:
+        rules += "\n\n" + addendum
     return f"{rules}\n\nSignature:\n{signature}\n\nNatural-language specification:\n{spec}"
 
 
@@ -77,7 +95,7 @@ def ordered_cases() -> list[dict]:
 
 def capture(
     output: Path, env: Path | None, interval: float, tokens: int, runs: int, *,
-    via_python: bool = False,
+    prompt_mode: str = "direct",
 ) -> None:
     cases = ordered_cases()
     client = Groq(output, env, interval)
@@ -86,7 +104,9 @@ def capture(
         order = list(enumerate(cases))
         random.Random(20261127 + run).shuffle(order)
         for index, case in order:
-            prompt = joint_prompt(case["signature"], case["corrected_spec"], via_python=via_python)
+            prompt = joint_prompt(
+                case["signature"], case["corrected_spec"], prompt_mode=prompt_mode,
+            )
             request(client, batch_id(run, index), prompt, TEMPERATURE, tokens)
 
 
@@ -97,11 +117,11 @@ def main() -> None:
     parser.add_argument("--interval", type=float, default=12)
     parser.add_argument("--max-output-tokens", type=int, default=MAX_OUTPUT_TOKENS)
     parser.add_argument("--runs", type=int, choices=(1, 2), default=RUNS)
-    parser.add_argument("--via-python", action="store_true")
+    add_prompt_mode(parser)
     args = parser.parse_args()
     try:
         capture(args.output, args.env, args.interval, args.max_output_tokens, args.runs,
-                via_python=args.via_python)
+                prompt_mode=args.prompt_mode)
     except NetworkBlocked as error:
         parser.exit(1, f"Groq blocked; completed batches remain resumable. {error}\n")
 

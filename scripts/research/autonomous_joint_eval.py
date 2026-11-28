@@ -21,6 +21,7 @@ from scripts.research.autonomous_joint import (
     CANDIDATES,
     MAX_OUTPUT_TOKENS,
     RUNS,
+    add_prompt_mode,
     batch_id,
     joint_prompt,
     ordered_cases,
@@ -156,9 +157,9 @@ def _implementation_first(contract: dict) -> bool:
 
 def _decode_batch(
     entry: dict, slot_id: str, case: dict, cases: dict[str, dict], tokens: int, *,
-    via_python: bool = False,
+    prompt_mode: str = "direct",
 ) -> dict:
-    prompt = joint_prompt(case["signature"], case["corrected_spec"], via_python=via_python)
+    prompt = joint_prompt(case["signature"], case["corrected_spec"], prompt_mode=prompt_mode)
     expected = request_body(QWEN, prompt, TEMPERATURE, SYSTEM, tokens)
     if entry["request"] != expected:
         raise ValueError(f"Joint request differs for {slot_id}")
@@ -175,7 +176,7 @@ def _decode_batch(
         "rows": with_infix(rows, "joint8", cases), "selected": selected,
         "candidate_count": len(supplied) if isinstance(supplied, list) else 0,
     }
-    if via_python:
+    if prompt_mode == "python":
         batch["python_shapes"] = [
             _python_shape(contract.get("python_body"), case["arg_types"]) for contract in raw
         ]
@@ -185,21 +186,23 @@ def _decode_batch(
 
 def _read_batch(
     path: Path, case: dict, cases: dict[str, dict], tokens: int, *,
-    via_python: bool = False,
+    prompt_mode: str = "direct",
 ) -> tuple[dict, dict]:
     entry = json.loads(path.read_text())
-    return _decode_batch(entry, path.stem, case, cases, tokens, via_python=via_python), entry
+    return _decode_batch(entry, path.stem, case, cases, tokens, prompt_mode=prompt_mode), entry
 
 
 def _read_joint(
     directory: Path, run: int, cases: dict[str, dict], max_output_tokens: int, *,
-    via_python: bool = False,
+    prompt_mode: str = "direct",
 ) -> tuple[dict, list[dict]]:
     pools = {}
     http = []
     for index, (bid, case) in enumerate(cases.items()):
         path = directory / f"{batch_id(run, index)}.json"
-        pools[bid], entry = _read_batch(path, case, cases, max_output_tokens, via_python=via_python)
+        pools[bid], entry = _read_batch(
+            path, case, cases, max_output_tokens, prompt_mode=prompt_mode,
+        )
         http.append(entry)
     return pools, http
 
@@ -356,19 +359,19 @@ def _score_pools(arms: dict, references: dict, verdicts: dict, pool: Pool) -> di
 
 def evaluate(
     directory: Path, archive: Path, workers: int, tokens: int, runs: int,
-    prior: Path | None = None, *, via_python: bool = False,
+    prior: Path | None = None, *, prompt_mode: str = "direct",
 ) -> dict:
     cases = {row["benchmark_id"]: row for row in ordered_cases()}
     references = _load_references(load_dev()[0])
     known: dict[str, dict] = {}
-    if via_python:
-        arms, known = _read_direct(cases)
-    else:
+    if prompt_mode == "direct":
         arms = {"independent": _read_baseline(archive, cases)}
-    prefix = "python" if via_python else "joint"
+    else:
+        arms, known = _read_direct(cases)
+    prefix = "joint" if prompt_mode == "direct" else prompt_mode
     for run in range(runs):
         arms[f"{prefix}_r{run}"] = _read_joint(
-            directory, run, cases, tokens, via_python=via_python,
+            directory, run, cases, tokens, prompt_mode=prompt_mode,
         )
     _assert_fresh([call for _, traffic in arms.values() for call in traffic])
     # Exact formulas share one adjudication on the same task, regardless of origin.
@@ -412,11 +415,11 @@ def main() -> None:
     parser.add_argument("--max-output-tokens", type=int, default=MAX_OUTPUT_TOKENS)
     parser.add_argument("--runs", type=int, choices=(1, 2), default=RUNS)
     parser.add_argument("--reuse-verdicts", type=Path)
-    parser.add_argument("--via-python", action="store_true")
+    add_prompt_mode(parser)
     args = parser.parse_args()
     result = evaluate(
         args.http, args.archive, args.workers, args.max_output_tokens, args.runs,
-        args.reuse_verdicts, via_python=args.via_python,
+        args.reuse_verdicts, prompt_mode=args.prompt_mode,
     )
     _write(args.output, result)
     for arm, summary in result.items():

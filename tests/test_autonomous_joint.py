@@ -20,13 +20,28 @@ def test_python_bridge_requests_the_implementation_before_the_formula():
     from scripts.research.autonomous_joint import joint_prompt
 
     direct = joint_prompt("f(x: int) -> int", "Return x.")
-    bridge = joint_prompt("f(x: int) -> int", "Return x.", via_python=True)
+    bridge = joint_prompt("f(x: int) -> int", "Return x.", prompt_mode="python")
 
     assert 'include "python_body"' in bridge
     assert 'include "python_body"' not in direct
     suffix = "Signature:\nf(x: int) -> int\n\nNatural-language specification:\nReturn x."
     assert bridge.endswith(suffix)
     assert bridge.index('include "python_body"') < bridge.index("Then write its domain_constraints")
+
+
+def test_counterexample_prompt_adds_a_check_to_the_direct_spec_request():
+    from scripts.research.autonomous_joint import joint_prompt
+
+    signature, spec = "f(x: int) -> int", "Return x."
+    source = f"\n\nSignature:\n{signature}\n\nNatural-language specification:\n{spec}"
+    direct = joint_prompt(signature, spec)
+    treatment = joint_prompt(signature, spec, prompt_mode="counterexample")
+
+    assert treatment.endswith(source)
+    assert treatment.startswith(direct.removesuffix(source))
+    assert "output that the contract allows but the specification forbids" in treatment
+    assert "python_body" not in treatment
+    assert "exactly eight contracts" in treatment
 
 
 def test_python_bridge_checks_function_syntax_without_running_the_body():
