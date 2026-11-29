@@ -30,11 +30,11 @@ def details(title, body, *, opened=False):
     return f"<details{state}><summary><b>{escape(str(title))}</b></summary>{body}</details>"
 
 
-def columns(original, improved):
+def columns(original, improved, repeat):
     return (
         "<table style='width:100%;table-layout:fixed;text-align:left'>"
-        "<thead><tr><th style='width:50%'>Исходный · E0</th>"
-        "<th style='width:50%'>Исправленный · E6</th></tr></thead>"
+        "<thead><tr><th style='width:50%'>Исходный · E0 R0</th>"
+        f"<th style='width:50%'>Исправленный · E6 R{repeat}</th></tr></thead>"
         f"<tbody><tr><td style='vertical-align:top;text-align:left'>{original}</td>"
         f"<td style='vertical-align:top;text-align:left'>{improved}</td></tr></tbody></table>"
     )
@@ -93,6 +93,7 @@ def view_data(selected):
         + columns(
             details("Вход канала", pre(old), opened=True),
             details("Вход канала", pre(new), opened=True),
+            selected["repeat"],
         )
         + details("Разница во входных данных", pre(difference or "Текст канала совпадает."))
         + details(
@@ -100,6 +101,7 @@ def view_data(selected):
             columns(
                 pre(selected["original_gold"]),
                 pre(selected["corrected_gold"]),
+                selected["repeat"],
             ),
         )
         + details("Источники и проверенные наблюдения", pre(selected.get("data_evidence", {})))
@@ -133,7 +135,7 @@ def view_prompts(selected):
         return blocks
 
     old, new = selected["old"], selected["new"]
-    result = columns(side(old), side(new))
+    result = columns(side(old), side(new), selected["repeat"])
     if old["calls"] and new["calls"]:
         first, second = request_messages(old["calls"][0]), request_messages(new["calls"][0])
         difference = "\n".join(
@@ -179,7 +181,7 @@ def view_responses(selected):
             blocks += details("Результат компиляции", pre(trace["raw_candidate"]), opened=True)
         return blocks
 
-    return columns(side(selected["old"]), side(selected["new"]))
+    return columns(side(selected["old"]), side(selected["new"]), selected["repeat"])
 
 
 def view_validation(selected):
@@ -194,11 +196,20 @@ def view_validation(selected):
         return (
             details("Кандидат до нормализации", pre(trace["raw_candidate"]), opened=True)
             + steps
-            + details("Полная диагностика разбора и repair", pre(diagnostic))
+            + details(
+                "Сводка разбора и repair",
+                pre(
+                    {
+                        key: value
+                        for key, value in diagnostic.items()
+                        if key not in {"validation", "pre_infix"}
+                    }
+                ),
+            )
             + details("Кандидат после обработки", pre(trace["normalized_candidate"]), opened=True)
         )
 
-    return columns(side(selected["old"]), side(selected["new"]))
+    return columns(side(selected["old"]), side(selected["new"]), selected["repeat"])
 
 
 def smt_checks(trace):
@@ -228,38 +239,49 @@ def view_solver(selected):
                 pre(verdict["nonvacuity_ground_witness"]),
             )
         result += details(
-            "Полный протокол оценщика",
-            pre({key: value for key, value in verdict.items() if key != "checks"}),
+            "Полный текст причины и сводка оценщика",
+            pre(
+                {
+                    key: value
+                    for key, value in verdict.items()
+                    if not isinstance(value, (dict, list))
+                }
+            ),
         )
-        if "oracle_comparison" in trace:
-            result += details(
-                "Отдельная перепроверка того же кандидата",
-                pre(trace["oracle_comparison"]),
-            )
         return result
 
-    return columns(side(selected["old"]), side(selected["new"]))
+    return columns(side(selected["old"]), side(selected["new"]), selected["repeat"])
 
 
 def view_contrast(selected):
     channel, index = selected["channel"], selected["attempt"] - 1
     channel_traces = selected["traces"][channel]
-    values = {
+    controls = {
         "E0": channel_traces["original"],
         **channel_traces.get("alternatives", {}),
         "E6": channel_traces["improved"]["0"],
     }
+    traces = [(f"{name} R0", slots[index]) for name, slots in controls.items()]
+    if selected["repeat"] == "1":
+        traces.append(("E6 R1 · выбранный повтор", selected["new"]))
     rows = []
-    full = ""
-    for name, slots in values.items():
-        row = slots[index]
-        verdict = row.get("verdict", row)
-        reason = verdict["reason"]
-        rows.append((name, verdict["status"], reason.split(": {", 1)[0]))
-        full += details(name, pre(row))
-    return table(("Условие R0", "Статус", "Причина"), rows) + details(
-        "Формулы, идентификаторы слотов и детали сравнения",
-        full,
+    formulas = ""
+    for label, trace in traces:
+        verdict = trace["verdict"]
+        rows.append((label, verdict["status"], verdict["reason"].split(": {", 1)[0]))
+        formulas += details(
+            label,
+            pre(
+                {
+                    "slot_id": trace["slot_id"],
+                    "formula": trace["normalized_candidate"],
+                    "reason": verdict["reason"],
+                }
+            ),
+        )
+    return table(("Условие и повтор", "Статус", "Причина"), rows) + details(
+        "Формулы и идентификаторы попыток",
+        formulas,
     )
 
 
@@ -274,10 +296,27 @@ PANELS = (
 
 
 def spec_example(experiment):
+    def formula(candidate):
+        return {key: candidate[key] for key in ("domain_constraints", "postcondition")}
+
     blocks = ""
     for name, example in experiment["examples"].items():
         if isinstance(example, list):
-            blocks += details(f"{name} · зафиксированные правки", pre(example))
+            edits = ""
+            for record in example:
+                occurrence, edit = record["occurrence"], record["edit"]
+                verdict = edit["verdict"]
+                edits += details(
+                    f"{occurrence['arm']} · позиция {occurrence['position']} · {verdict['status']}",
+                    pre(
+                        {
+                            "до": formula(record["original"]["normalized"]),
+                            "после": formula(edit["candidate"]),
+                            "причина вердикта": verdict["reason"],
+                        }
+                    ),
+                )
+            blocks += details(f"{name} · зафиксированные правки", edits)
             continue
         trajectory = ""
         for index, call in enumerate(example["calls"], 1):
@@ -293,7 +332,10 @@ def spec_example(experiment):
             name,
             trajectory
             + table(("Позиция", "Статус", "Причина"), rows)
-            + details("Формулы и проверки", pre(example["slots"])),
+            + details(
+                "Итоговые формулы",
+                pre([formula(slot["candidate"]) for slot in example["slots"]]),
+            ),
         )
     return blocks
 
@@ -307,28 +349,40 @@ except ModuleNotFoundError:
     print(json.dumps({'status': 'missing_z3'}))
     sys.exit(0)
 request = json.load(sys.stdin)
-solver = z3.Solver()
-solver.set(timeout=request['timeout_ms'])
-solver.from_string(request['smt2'])
-answer = solver.check()
-result = {'status': str(answer), 'z3': z3.get_version_string()}
+result = {'z3': z3.get_full_version()}
+try:
+    solver = z3.Solver()
+    solver.set(timeout=request['timeout_ms'])
+    solver.from_string(request['smt2'])
+    answer = solver.check()
+except z3.Z3Exception as error:
+    result.update(status='process_error', error=str(error))
+    print(json.dumps(result))
+    sys.exit(1)
+result['status'] = str(answer)
 if answer == z3.sat:
     result['model'] = solver.model().sexpr()
 elif answer == z3.unknown:
     result['reason'] = solver.reason_unknown()
 print(json.dumps(result))
 """
+    settings = {"timeout_ms": timeout_ms}
+    process_timeout = timeout_ms / 1000 + 5
     try:
         result = subprocess.run(
             [sys.executable, "-c", code],
             capture_output=True,
             text=True,
             check=False,
-            input=json.dumps({"smt2": smt2, "timeout_ms": timeout_ms}),
-            timeout=timeout_ms / 1000 + 5,
+            input=json.dumps({"smt2": smt2, **settings}),
+            timeout=process_timeout,
         )
     except subprocess.TimeoutExpired:
-        return {"status": "process_timeout"}
-    if result.returncode:
-        return {"status": "process_error", "exit_code": result.returncode, "error": result.stderr}
-    return json.loads(result.stdout)
+        return {**settings, "status": "process_timeout", "process_limit_s": process_timeout}
+    except OSError as error:
+        return {**settings, "status": "process_error", "error": str(error)}
+    try:
+        observed = json.loads(result.stdout)
+    except json.JSONDecodeError:
+        observed = {"status": "process_error", "error": result.stderr or result.stdout}
+    return {**settings, "exit_code": result.returncode, **observed}
