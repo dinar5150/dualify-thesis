@@ -93,7 +93,8 @@ def compare(case: dict, first: dict | None, second: dict | None) -> dict:
     try:
         expected = extraction(case, first)
         actual = extraction(case, second)
-    except (ValueError, SyntaxError, RecursionError, TypeError, z3.Z3Exception) as error:
+    except (ValueError, SyntaxError, RecursionError, TypeError, AttributeError,
+            NameError, OverflowError, z3.Z3Exception) as error:
         return {"status": "invalid", "reason": str(error)}
     signature = CaseSpec(case["id"], case["arg_types"], case["return_type"])
     try:

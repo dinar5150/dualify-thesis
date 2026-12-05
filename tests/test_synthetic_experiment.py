@@ -9,6 +9,7 @@ from experiments.synthetic.contracts import score
 from experiments.synthetic.dataset import build_dataset
 from experiments.synthetic.evaluate import (
     confidence,
+    evaluate,
     evaluate_pool,
     ordered_metrics,
     parse_response,
@@ -16,7 +17,7 @@ from experiments.synthetic.evaluate import (
     random_metrics,
     search_pairs,
 )
-from experiments.synthetic.generate import plan, prompt
+from experiments.synthetic.generate import dataset_hash, plan, prompt, request_body, save_json
 
 
 def test_dataset_split_and_audit():
@@ -113,3 +114,46 @@ def test_pair_search_without_gold_can_match_wrong_contracts():
     match = search_pairs(source_only, [right, wrong], [right, wrong])
     assert match["matched"] and match["positions"] == [2, 2]
     assert score(case, wrong)["status"] == "non_equivalent"
+
+
+def test_offline_evaluation_replays_saved_requests(tmp_path):
+    dataset = tmp_path / "dataset.json"
+    cases = build_dataset(1)
+    save_json(dataset, cases)
+    run = tmp_path / "run"
+    records = run / "requests"
+    records.mkdir(parents=True)
+    config = {
+        "split": "dev", "channels": ["spec"], "methods": ["single", "joint"],
+        "seed": 42, "model": "offline-test", "temperature": 0.7,
+        "single_tokens": 256, "joint_tokens": 1000, "reasoning_effort": None,
+        "dataset_sha256": dataset_hash(dataset),
+    }
+    save_json(run / "manifest.json", config)
+    case_lookup = {case["id"]: case for case in cases}
+    jobs = plan(cases, config)
+    for job in jobs:
+        good = {**case_lookup[job["case_id"]]["gold"], "confidence": 0.9}
+        body = {
+            "id": job["id"], "model": "offline-test",
+            "choices": [{"finish_reason": "stop", "message": {
+                "content": json.dumps({"candidates": [good]})
+            }}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 20},
+        }
+        save_json(records / f"{job['id']}.json", {
+            "job_id": job["id"], "request": request_body(job, config), "http_status": 200,
+            "seconds": 0.1, "response_text": json.dumps(body),
+        })
+
+    report = evaluate(dataset, run)
+    assert report["complete"]
+    assert report["conditions"]["spec/single"]["generation_order"]["top1"] == 1
+    assert report["conditions"]["spec/joint"]["status_counts"]["missing"] == 21
+    assert report["conditions"]["spec/joint"]["generation_order"]["coverage"]["8"] == 1
+    (records / f"{jobs[0]['id']}.json").unlink()
+    partial = evaluate(dataset, run)
+    condition = f"{jobs[0]['channel']}/{jobs[0]['method']}"
+    assert not partial["complete"]
+    assert not partial["conditions"][condition]["complete"]
+    assert "generation_order" not in partial["conditions"][condition]

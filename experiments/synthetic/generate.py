@@ -136,7 +136,7 @@ def generate(dataset: Path, output: Path, config: dict, interval: float) -> None
 
         started = time.monotonic()
         try:
-            response = requests.post(URL, json=body, headers=headers, timeout=90)
+            response = requests.post(URL, json=body, headers=headers, timeout=90, allow_redirects=False)
         except requests.RequestException as error:
             record = {"job_id": job["id"], "error": type(error).__name__,
                       "seconds": time.monotonic() - started}
