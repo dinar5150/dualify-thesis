@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import mean
 
 from experiments.synthetic.audit import audit_dataset
-from experiments.synthetic.contracts import score
+from experiments.synthetic.contracts import compare, score
 from experiments.synthetic.generate import (
     K,
     dataset_hash,
@@ -25,11 +25,14 @@ def parse_response(record: dict, count: int) -> tuple[list, dict]:
     try:
         body = json.loads(record["response_text"])
         choice = body["choices"][0]
+        if not isinstance(choice, dict):
+            raise ValueError("choice is not an object")
+        usage = body.get("usage")
         details = {
             "response_id": body.get("id"), "model": body.get("model"),
             "system_fingerprint": body.get("system_fingerprint"),
             "finish_reason": choice.get("finish_reason"),
-            "usage": body.get("usage") or {},
+            "usage": usage if isinstance(usage, dict) else {},
         }
         payload = json.loads(choice["message"]["content"])
         entries = payload["candidates"]
@@ -131,6 +134,10 @@ def evaluate_pool(case: dict, candidates: list, method: str) -> dict:
         result["independent_pass_at_k"] = {
             str(k): pass_at_k(K, statuses.count("equivalent"), k) for k in (1, 2, 4, 8)
         }
+        result["independent_optimistic_pass_at_k"] = {
+            str(k): pass_at_k(K, statuses.count("equivalent") + statuses.count("inconclusive"), k)
+            for k in (1, 2, 4, 8)
+        }
     if method == "joint":
         result["confidence_order"] = [i + 1 for i in ranking]
         result["confidence_ranking"] = ordered_metrics(statuses, ranking)
@@ -164,6 +171,11 @@ def summarize_condition(pools: list[dict], requests: list[dict], method: str) ->
             str(k): mean(p["independent_pass_at_k"][str(k)] for p in pools)
             for k in (1, 2, 4, 8)
         }
+    if method == "independent":
+        result["independent_optimistic_pass_at_k"] = {
+            str(k): mean(p["independent_optimistic_pass_at_k"][str(k)] for p in pools)
+            for k in (1, 2, 4, 8)
+        }
     if method == "joint":
         result["confidence_ranking"] = summarize_order([p["confidence_ranking"] for p in pools])
         result["random_order"] = summarize_order([p["random_order"] for p in pools])
@@ -174,7 +186,70 @@ def summarize_condition(pools: list[dict], requests: list[dict], method: str) ->
     return result
 
 
-def evaluate(dataset: Path, run: Path) -> dict:
+def search_pairs(case: dict, spec: list, code: list, ranked: bool = True) -> dict:
+    """Первое доказанное совпадение spec/code без доступа к gold.
+
+    Сначала проверяются пары с минимальной суммой рангов (1+1, 1+2, 2+1...).
+    Даже совпавшие неправильные контракты могут дать успех сравнения.
+    """
+    s_order, c_order = list(range(len(spec))), list(range(len(code)))
+    if ranked:
+        s_order.sort(key=lambda i: confidence(spec[i]), reverse=True)
+        c_order.sort(key=lambda i: confidence(code[i]), reverse=True)
+    order = sorted(
+        ((i, j) for i in range(len(s_order)) for j in range(len(c_order))),
+        key=lambda pair: (sum(pair), pair[0]),
+    )
+    examined = 0
+    counts: Counter = Counter()
+    for i, j in order:
+        a, b = s_order[i], c_order[j]
+        verdict = compare(case, spec[a], code[b])
+        examined += 1
+        counts[verdict["status"]] += 1
+        if verdict["status"] == "equivalent":
+            return {
+                "matched": True, "positions": [a + 1, b + 1],
+                "ranks": [i + 1, j + 1], "pairs_examined": examined,
+                "status_counts": dict(counts),
+            }
+    return {"matched": False, "pairs_examined": examined, "status_counts": dict(counts)}
+
+
+def analyze_pair_search(cases: dict, pools: list[dict]) -> dict:
+    joint = {(p["case_id"], p["channel"]): p for p in pools if p["method"] == "joint"}
+    results = []
+    for case_id in sorted(cases):
+        if (case_id, "spec") not in joint or (case_id, "code") not in joint:
+            continue
+        spec, code = joint[case_id, "spec"], joint[case_id, "code"]
+        for ranked in (False, True):
+            match = search_pairs(
+                cases[case_id], spec["candidates"], code["candidates"], ranked
+            )
+            # Gold подключается только ПОСЛЕ выбора пары.
+            if match["matched"]:
+                i, j = match["positions"]
+                match["gold_statuses"] = [
+                    spec["verdicts"][i - 1]["status"], code["verdicts"][j - 1]["status"]
+                ]
+            results.append({"case_id": case_id, "ranked": ranked, **match})
+    summary = {}
+    for ranked in (False, True):
+        group = [r for r in results if r["ranked"] == ranked]
+        if group:
+            summary["confidence" if ranked else "generation_order"] = {
+                "tasks": len(group),
+                "match_rate": mean(r["matched"] for r in group),
+                "both_gold_equivalent_rate": mean(
+                    r.get("gold_statuses") == ["equivalent", "equivalent"] for r in group
+                ),
+                "mean_pairs_examined": mean(r["pairs_examined"] for r in group),
+            }
+    return {"summary": summary, "tasks": results}
+
+
+def evaluate(dataset: Path, run: Path, pair_search: bool = False) -> dict:
     config = load_json(run / "manifest.json")
     if dataset_hash(dataset) != config["dataset_sha256"]:
         raise ValueError("Dataset differs from the frozen run")
@@ -232,7 +307,7 @@ def evaluate(dataset: Path, run: Path) -> dict:
             }
     failed_log = run / "failed_requests.jsonl"
     failed_requests = len(failed_log.read_text().splitlines()) if failed_log.exists() else 0
-    return {
+    report = {
         "config": config, "complete": len(raw) == len(jobs),
         "completed_requests": len(raw), "planned_requests": len(jobs),
         "failed_http_or_network_attempts": failed_requests,
@@ -242,6 +317,9 @@ def evaluate(dataset: Path, run: Path) -> dict:
             for row in raw.values()
         ],
     }
+    if pair_search:
+        report["pair_search"] = analyze_pair_search(case_lookup, pools)
+    return report
 
 
 def main() -> None:
@@ -249,11 +327,12 @@ def main() -> None:
     parser.add_argument("dataset", type=Path)
     parser.add_argument("run", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--pair-search", action="store_true")
     args = parser.parse_args()
     output = args.output or args.run / "evaluation.json"
     if output.exists():
         raise SystemExit("Evaluation exists; choose --output to preserve the previous result")
-    report = evaluate(args.dataset, args.run)
+    report = evaluate(args.dataset, args.run, args.pair_search)
     output.parent.mkdir(parents=True, exist_ok=True)
     save_json(output, report)
     print(json.dumps({key: value for key, value in report.items()

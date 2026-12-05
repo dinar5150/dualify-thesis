@@ -144,7 +144,8 @@ def generate(dataset: Path, output: Path, config: dict, interval: float) -> None
                 log.write(json.dumps(record) + "\n")
             raise SystemExit("Network error; resume with the same command.") from None
         record = {"job_id": job["id"], "request": body, "http_status": response.status_code,
-                  "seconds": time.monotonic() - started, "response_text": response.text}
+                  "seconds": time.monotonic() - started,
+                  "response_text": response.text.replace(key, "<REDACTED>")}
         if response.status_code != 200:
             record["retry_after"] = response.headers.get("Retry-After")
             with (output / "failed_requests.jsonl").open("a") as log:

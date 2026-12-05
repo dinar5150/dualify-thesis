@@ -4,7 +4,9 @@ from __future__ import annotations
 import ast
 from dataclasses import asdict
 
-from dualify.phases.p03_smt_checking import CaseSpec, check_equivalence
+import z3
+
+from dualify.phases.p03_smt_checking import CaseSpec, _safe_eval, check_equivalence
 from dualify.types import ExtractionResult
 
 CALLS = {"And", "Or", "Not", "Implies", "If", "Abs", "min", "max"}
@@ -66,6 +68,14 @@ def extraction(case: dict, payload: dict) -> ExtractionResult:
     for formula in pre:
         check_formula(formula, names)
     check_formula(post, names | {"ret"})
+    # Используем тот же перевод формул, что и исходный checker.
+    # Числовой терм вместо предиката — invalid, а не solver_unknown.
+    scope = {name: z3.Int(name) for name in names}
+    scope["ret"] = z3.Int("ret") if case["return_type"] == "int" else z3.Bool("ret")
+    for formula in [*pre, post]:
+        value = _safe_eval(formula, scope, case["id"])
+        if not isinstance(value, bool) and not z3.is_bool(value):
+            raise ValueError("formula is not Boolean")
     if not any(isinstance(n, ast.Name) and n.id == "ret"
                for n in ast.walk(ast.parse(post, mode="eval"))):
         raise ValueError("postcondition must mention ret")
@@ -76,14 +86,15 @@ def extraction(case: dict, payload: dict) -> ExtractionResult:
     )
 
 
-def score(case: dict, candidate: dict | None) -> dict:
-    if candidate is None:
+def compare(case: dict, first: dict | None, second: dict | None) -> dict:
+    """Сравнение двух контрактов: gold не нужен для выбора пары."""
+    if first is None or second is None:
         return {"status": "missing", "reason": "missing candidate"}
     try:
-        actual = extraction(case, candidate)
-    except (ValueError, SyntaxError, RecursionError, TypeError) as error:
+        expected = extraction(case, first)
+        actual = extraction(case, second)
+    except (ValueError, SyntaxError, RecursionError, TypeError, z3.Z3Exception) as error:
         return {"status": "invalid", "reason": str(error)}
-    expected = extraction(case, case["gold"])
     signature = CaseSpec(case["id"], case["arg_types"], case["return_type"])
     try:
         verdict = check_equivalence(signature, expected, actual)
@@ -98,3 +109,7 @@ def score(case: dict, candidate: dict | None) -> dict:
     else:
         status = "inconclusive"
     return {"status": status, **asdict(verdict)}
+
+
+def score(case: dict, candidate: dict | None) -> dict:
+    return compare(case, case["gold"], candidate)

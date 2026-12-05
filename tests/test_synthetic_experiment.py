@@ -14,6 +14,7 @@ from experiments.synthetic.evaluate import (
     parse_response,
     pass_at_k,
     random_metrics,
+    search_pairs,
 )
 from experiments.synthetic.generate import plan, prompt
 
@@ -34,6 +35,8 @@ def test_checker_accepts_semantic_equivalence():
     alternative["postcondition"] = "ret == x + x + 4"
     assert score(case, alternative)["status"] == "non_equivalent"
     alternative["postcondition"] = "ret == x.__class__"
+    assert score(case, alternative)["status"] == "invalid"
+    alternative["postcondition"] = "ret + x"
     assert score(case, alternative)["status"] == "invalid"
 
 
@@ -99,3 +102,14 @@ def test_confidence_ranking_uses_same_pool():
 def test_pass_at_k_endpoints(c):
     assert pass_at_k(8, c, 1) == c / 8
     assert pass_at_k(8, c, 8) == int(c > 0)
+
+
+def test_pair_search_without_gold_can_match_wrong_contracts():
+    case = next(c for c in build_dataset(1) if c["family"] == "affine")
+    wrong = {"domain_constraints": [], "postcondition": "ret == x", "confidence": 0.9}
+    right = {**case["gold"], "confidence": 0.1}
+    # Выбор не знает gold и принимает совпадающую, но неверную пару.
+    source_only = {key: value for key, value in case.items() if key != "gold"}
+    match = search_pairs(source_only, [right, wrong], [right, wrong])
+    assert match["matched"] and match["positions"] == [2, 2]
+    assert score(case, wrong)["status"] == "non_equivalent"

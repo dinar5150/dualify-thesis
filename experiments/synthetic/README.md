@@ -83,6 +83,18 @@ Gold используется только offline. Coverage@k означает 
 gold-guided поиске. Confidence — самооценка, не калиброванная вероятность.
 Random baseline рассчитывается точно, без случайного шума.
 
+Дополнительная оценка реального выбора пары spec/code, без доступа к gold:
+
+```bash
+poetry run python -m experiments.synthetic.evaluate results/synthetic-dataset.json \
+  results/synthetic-dev --pair-search --output results/synthetic-dev/pairs.json
+```
+
+Перебор идёт по сумме рангов (до 64 комбинаций на задачу). Сравниваются
+исходный порядок и confidence. После первого доказанного совпадения
+gold используется только для оценки: оба выбранных контракта могут быть
+неправильными. Опция не нужна для основных RQ1/RQ2 и не делает LLM-вызовов.
+
 ## Что показать руководителю
 
 Для каждого канала: coverage@1/2/4/8, число invalid/missing/unknown,
