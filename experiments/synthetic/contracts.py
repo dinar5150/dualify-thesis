@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import ast
+import sys
 from dataclasses import asdict
 
 import z3
 
 from dualify.phases.p03_smt_checking import CaseSpec, _safe_eval, check_equivalence
 from dualify.types import ExtractionResult
+from experiments.synthetic.v4 import validate_contract
 
 CALLS = {"And", "Or", "Not", "Implies", "If", "Abs", "min", "max"}
 NODES = (ast.Expression, ast.Call, ast.Name, ast.Load, ast.Constant, ast.BinOp,
@@ -79,10 +81,15 @@ def extraction(case: dict, payload: dict) -> ExtractionResult:
     if not any(isinstance(n, ast.Name) and n.id == "ret"
                for n in ast.walk(ast.parse(post, mode="eval"))):
         raise ValueError("postcondition must mention ret")
+    return _result(case, payload)
+
+
+def _result(case: dict, payload: dict) -> ExtractionResult:
     return ExtractionResult(
         benchmark_id=case["id"], args=list(case["arg_types"]),
-        return_type=case["return_type"], domain_constraints=pre,
-        postcondition=post, confidence=str(payload.get("confidence", "")), notes="",
+        return_type=case["return_type"], domain_constraints=payload["domain_constraints"],
+        postcondition=payload["postcondition"], confidence=str(payload.get("confidence", "")),
+        notes="",
     )
 
 
@@ -90,15 +97,33 @@ def compare(case: dict, first: dict | None, second: dict | None) -> dict:
     """Сравнение двух контрактов: gold не нужен для выбора пары."""
     if first is None or second is None:
         return {"status": "missing", "reason": "missing candidate"}
+    validation = {}
+    if case.get("dataset_version") == 4:
+        for side, payload in (("first", first), ("second", second)):
+            result = validate_contract(case, payload)
+            validation[side] = result
+            if result["status"] != "valid":
+                return {"status": result["status"], "reason": result["reason"],
+                        "validation": validation}
+        expected, actual = _result(case, first), _result(case, second)
+        return {**_compare_extractions(case, expected, actual), "validation": validation}
     try:
         expected = extraction(case, first)
         actual = extraction(case, second)
     except (ValueError, SyntaxError, RecursionError, TypeError, AttributeError,
             NameError, OverflowError, z3.Z3Exception) as error:
         return {"status": "invalid", "reason": str(error)}
+    return _compare_extractions(case, expected, actual)
+
+
+def _compare_extractions(case: dict, expected: ExtractionResult, actual: ExtractionResult) -> dict:
     signature = CaseSpec(case["id"], case["arg_types"], case["return_type"])
     try:
-        verdict = check_equivalence(signature, expected, actual)
+        if case.get("dataset_version") == 4:
+            verdict, unknown_reasons = _check_v4_equivalence(signature, expected, actual)
+        else:
+            verdict = check_equivalence(signature, expected, actual)
+            unknown_reasons = []
     except Exception as error:
         return {"status": "inconclusive", "reason": f"checker exception: {error}"}
     if verdict.equivalent and verdict.reason == "equivalent_no_mismatch":
@@ -109,7 +134,32 @@ def compare(case: dict, first: dict | None, second: dict | None) -> dict:
         status = "non_equivalent"
     else:
         status = "inconclusive"
-    return {"status": status, **asdict(verdict)}
+    details = {"solver_unknown_reasons": unknown_reasons} if unknown_reasons else {}
+    return {"status": status, **asdict(verdict), **details}
+
+
+def _check_v4_equivalence(signature: CaseSpec, expected: ExtractionResult, actual: ExtractionResult):
+    # Как в runtime-аудите, наблюдаем запросы без замены штатного solver.
+    from dualify.phases.p03_smt_checking import _check_with_status
+
+    queries = []
+
+    def observe(frame, event, result):
+        if event == "return" and frame.f_code is _check_with_status.__code__:
+            reason = frame.f_locals["solver"].reason_unknown() if result == z3.unknown else None
+            queries.append(reason)
+
+    previous = sys.getprofile()
+    try:
+        sys.setprofile(observe)
+        result = check_equivalence(signature, expected, actual)
+    finally:
+        sys.setprofile(previous)
+    names = (result.diagnostics or {}).get("solver_status", {})
+    return result, [
+        {"query": name, "reason_unknown": reason}
+        for name, reason in zip(names, queries, strict=False) if reason is not None
+    ]
 
 
 def score(case: dict, candidate: dict | None) -> dict:

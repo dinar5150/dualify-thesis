@@ -1,0 +1,206 @@
+[
+  {
+    "dataset_version": 4,
+    "id": "v4_adjust_counter",
+    "family": "scalar_adjustment",
+    "split": "dev",
+    "contract_kind": "exact",
+    "arg_types": {
+      "offset": "int",
+      "locked": "bool"
+    },
+    "return_type": "int",
+    "signature": "def v4_adjust_counter(offset: int, locked: bool) -> int",
+    "spec": "If locked, decrement the counter by the magnitude of the offset. Return the resulting change. Otherwise add two to the offset and clamp the change below at zero.",
+    "code": "def v4_adjust_counter(offset: int, locked: bool) -> int:\n    return -abs(offset) if locked else max(0, offset + 2)",
+    "gold": {
+      "domain_constraints": [],
+      "postcondition": "ret == If(locked, -Abs(offset), max(0, offset + 2))"
+    }
+  },
+  {
+    "dataset_version": 4,
+    "id": "v4_exposure_duration",
+    "family": "real_rate",
+    "split": "dev",
+    "contract_kind": "exact",
+    "arg_types": {
+      "energy": "float",
+      "rate": "float"
+    },
+    "return_type": "float",
+    "signature": "def v4_exposure_duration(energy: float, rate: float) -> float",
+    "spec": "Given nonnegative energy and a positive rate, return the ideal real-valued exposure duration. The formal contract uses mathematical Reals.",
+    "code": "def v4_exposure_duration(energy: float, rate: float) -> float:\n    if energy < 0 or rate <= 0:\n        raise ValueError()\n    return energy / rate",
+    "gold": {
+      "domain_constraints": [
+        "energy >= 0",
+        "rate > 0"
+      ],
+      "postcondition": "ret == energy / rate"
+    }
+  },
+  {
+    "dataset_version": 4,
+    "id": "v4_advance_queue",
+    "family": "sequence_update",
+    "split": "dev",
+    "contract_kind": "exact",
+    "arg_types": {
+      "queue": "List[int]"
+    },
+    "return_type": "List[int]",
+    "signature": "def v4_advance_queue(queue: List[int]) -> List[int]",
+    "spec": "For a nonempty queue, remove the first ticket and append its successor as a new ticket.",
+    "code": "def v4_advance_queue(queue: List[int]) -> List[int]:\n    if not queue:\n        raise ValueError()\n    return queue[1:] + [queue[0] + 1]",
+    "gold": {
+      "domain_constraints": [
+        "Length(queue) > 0"
+      ],
+      "postcondition": "ret == Concat(Extract(queue, 1, Length(queue) - 1), Unit(queue[0] + 1))"
+    }
+  },
+  {
+    "dataset_version": 4,
+    "id": "v4_pack_credits",
+    "family": "quotient_remainder_tuple",
+    "split": "dev",
+    "contract_kind": "exact",
+    "arg_types": {
+      "credits": "int",
+      "pack": "int"
+    },
+    "return_type": "Tuple[int, int]",
+    "signature": "def v4_pack_credits(credits: int, pack: int) -> Tuple[int, int]",
+    "spec": "For nonnegative credits and positive pack size, return the number of full packs followed by the leftover credit count.",
+    "code": "def v4_pack_credits(credits: int, pack: int) -> Tuple[int, int]:\n    if credits < 0 or pack <= 0:\n        raise ValueError()\n    return (credits // pack, credits % pack)",
+    "gold": {
+      "domain_constraints": [
+        "credits >= 0",
+        "pack > 0"
+      ],
+      "postcondition": "ret == Concat(Unit(credits // pack), Unit(credits % pack))"
+    }
+  },
+  {
+    "dataset_version": 4,
+    "id": "v4_reframe_message",
+    "family": "string_reframe",
+    "split": "dev",
+    "contract_kind": "exact",
+    "arg_types": {
+      "message": "str"
+    },
+    "return_type": "str",
+    "signature": "def v4_reframe_message(message: str) -> str",
+    "spec": "For a nonempty message remove its first character. Append a question mark if the original header is Z and the message contains an exclamation mark. Append a hyphen otherwise.",
+    "code": "def v4_reframe_message(message: str) -> str:\n    if not message:\n        raise ValueError()\n    marker = '?' if message[0] == 'Z' and '!' in message else '-'\n    return message[1:] + marker",
+    "gold": {
+      "domain_constraints": [
+        "Length(message) > 0"
+      ],
+      "postcondition": "ret == Concat(Extract(message, 1, Length(message) - 1), If(And(message[0] == Char('Z'), Contains(message, '!')), String('?'), String('-')))"
+    }
+  },
+  {
+    "dataset_version": 4,
+    "id": "v4_screen_label_pair",
+    "family": "bounded_forall",
+    "split": "dev",
+    "contract_kind": "exact",
+    "arg_types": {
+      "labels": "Tuple[int, int]",
+      "blocked": "int"
+    },
+    "return_type": "bool",
+    "signature": "def v4_screen_label_pair(labels: Tuple[int, int], blocked: int) -> bool",
+    "spec": "For exactly two numeric labels, return whether both differ from the blocked label.",
+    "code": "def v4_screen_label_pair(labels: Tuple[int, int], blocked: int) -> bool:\n    if len(labels) != 2:\n        raise ValueError()\n    return all(label != blocked for label in labels)",
+    "gold": {
+      "domain_constraints": [
+        "Length(labels) == 2"
+      ],
+      "postcondition": "ret == ForAll([i], Implies(And(0 <= i, i < Length(labels)), labels[i] != blocked))"
+    }
+  },
+  {
+    "dataset_version": 4,
+    "id": "v4_find_alarm_code",
+    "family": "bounded_exists_membership",
+    "split": "dev",
+    "contract_kind": "exact",
+    "arg_types": {
+      "recent": "List[int]"
+    },
+    "return_type": "bool",
+    "signature": "def v4_find_alarm_code(recent: List[int]) -> bool",
+    "spec": "For a buffer of at most three readings, report whether alarm code 9 occurs in the buffer.",
+    "code": "def v4_find_alarm_code(recent: List[int]) -> bool:\n    if len(recent) > 3:\n        raise ValueError()\n    return 9 in recent",
+    "gold": {
+      "domain_constraints": [
+        "Length(recent) <= 3"
+      ],
+      "postcondition": "ret == Exists([i], And(0 <= i, i < Length(recent), recent[i] == 9))"
+    }
+  },
+  {
+    "dataset_version": 4,
+    "id": "v4_select_relay",
+    "family": "disjunctive_return_property",
+    "split": "dev",
+    "contract_kind": "property",
+    "arg_types": {
+      "primary": "int",
+      "backup": "int"
+    },
+    "return_type": "int",
+    "signature": "def v4_select_relay(primary: int, backup: int) -> int",
+    "spec": "Select either the primary relay or the backup relay. The contract leaves the choice open.",
+    "code": "def v4_select_relay(primary: int, backup: int) -> int:\n    \"\"\"Return one of the two supplied relay identifiers.\"\"\"\n    return primary if primary >= 0 else backup",
+    "gold": {
+      "domain_constraints": [],
+      "postcondition": "Or(ret == primary, ret == backup)"
+    }
+  },
+  {
+    "dataset_version": 4,
+    "id": "v4_toggle_latch",
+    "family": "boolean_sequence",
+    "split": "dev",
+    "contract_kind": "exact",
+    "arg_types": {
+      "flags": "List[bool]",
+      "armed": "bool"
+    },
+    "return_type": "bool",
+    "signature": "def v4_toggle_latch(flags: List[bool], armed: bool) -> bool",
+    "spec": "With a nonempty switch list, flip the armed latch if the first switch is on.",
+    "code": "def v4_toggle_latch(flags: List[bool], armed: bool) -> bool:\n    if not flags:\n        raise ValueError()\n    return armed != flags[0]",
+    "gold": {
+      "domain_constraints": [
+        "Length(flags) > 0"
+      ],
+      "postcondition": "ret == (armed != flags[0])"
+    }
+  },
+  {
+    "dataset_version": 4,
+    "id": "v4_offset_pair",
+    "family": "real_sequence_tuple",
+    "split": "dev",
+    "contract_kind": "exact",
+    "arg_types": {
+      "readings": "List[float]"
+    },
+    "return_type": "Tuple[float, float]",
+    "signature": "def v4_offset_pair(readings: List[float]) -> Tuple[float, float]",
+    "spec": "For at least two readings, add one half to the first reading and subtract one half from the second. Return the corrected pair in that order, in the mathematical Real model.",
+    "code": "def v4_offset_pair(readings: List[float]) -> Tuple[float, float]:\n    if len(readings) < 2:\n        raise ValueError()\n    return (readings[0] + 0.5, readings[1] - 0.5)",
+    "gold": {
+      "domain_constraints": [
+        "Length(readings) >= 2"
+      ],
+      "postcondition": "ret == Concat(Unit(readings[0] + RealVal('0.5')), Unit(readings[1] - RealVal('0.5')))"
+    }
+  }
+]

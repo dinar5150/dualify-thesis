@@ -10,9 +10,14 @@ import z3
 from dualify.phases.p03_smt_checking import _safe_eval
 from experiments.synthetic.contracts import extraction, score
 from experiments.synthetic.dataset import build_dataset
+from experiments.synthetic.v4 import audit_dataset_v4
 
 
 def audit_dataset(cases: list[dict]) -> dict:
+    if isinstance(cases, list) and any(
+        isinstance(case, dict) and case.get("dataset_version") == 4 for case in cases
+    ):
+        return audit_dataset_v4(cases)
     # Исполняем только Python, созданный нашим генератором, не произвольный JSON.
     if not cases or len(cases) % 8 or cases != build_dataset(len(cases) // 8):
         raise ValueError("Dataset must match build_dataset; edit the generator, not the JSON")
@@ -76,7 +81,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", type=Path)
     args = parser.parse_args()
-    print(json.dumps(audit_dataset(json.loads(args.dataset.read_text())), indent=2))
+    result = audit_dataset(json.loads(args.dataset.read_text()))
+    print(json.dumps(result, indent=2))
+    if not result["passed"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

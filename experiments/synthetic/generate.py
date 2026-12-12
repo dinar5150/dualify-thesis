@@ -29,6 +29,22 @@ quantifiers, strings, helper variables, or calls to the original function.
 Each candidate must have domain_constraints, postcondition, and confidence
 (a self-estimated number between 0 and 1). Do not invent input constraints.
 Return JSON only."""
+V4_RULES = """Translate the given source into a Dataset v4 contract.
+Use declared inputs in domain_constraints and declared inputs and ret in postcondition.
+Use explicit Boolean connectives And, Or, Not, Implies, If, numeric comparisons,
+linear arithmetic, Abs, min and max. Use one comparison at a time.
+Use // and % with proven positive Int divisors, or / for Real with nonzero divisor.
+Write exact decimals as RealVal('0.5'), and typed string literals as String('text').
+Use Length, bounded nonnegative indexing, Concat, Extract(sequence, offset, length),
+and Contains: for a string needle use a string variable or a quoted literal,
+for a sequence element use Unit(typed_element) such as Unit(IntVal(3)).
+For a string character use Char('A'). Use ret on the left in return equalities.
+Preserve declared tuple lengths with explicit constraints if needed.
+Only bounded quantifiers: ForAll([i], Implies(And(0 <= i, i < Length(xs)), body))
+or Exists([i], And(0 <= i, i < Length(xs), body)). Use fresh binders.
+Each candidate must have domain_constraints (array), postcondition (one Boolean
+formula), and confidence (self-estimated number from 0 to 1). Do not invent
+input constraints. Return JSON only."""
 
 
 def prompt(case: dict, channel: str, count: int) -> str:
@@ -47,7 +63,15 @@ def prompt(case: dict, channel: str, count: int) -> str:
         )
     source = case[channel]
     # Gold и второй канал намеренно не входят в запрос.
-    return f"{RULES}\n{instruction}\n\nSignature:\n{case['signature']}\n\nSource:\n{source}"
+    rules = RULES
+    if case.get("dataset_version") == 4:
+        kind = case["contract_kind"]
+        target = {
+            "exact": "Specify exactly one return value for each allowed input.",
+            "property": "Specify the stated property, which may allow multiple return values.",
+        }[kind]
+        rules = f"{V4_RULES}\n{target}"
+    return f"{rules}\n{instruction}\n\nSignature:\n{case['signature']}\n\nSource:\n{source}"
 
 
 def plan(cases: list[dict], config: dict) -> list[dict]:
@@ -103,6 +127,8 @@ def dataset_hash(path: Path) -> str:
 def generate(dataset: Path, output: Path, config: dict, interval: float) -> None:
     cases = load_json(dataset)
     audit = audit_dataset(cases)
+    if not audit["passed"]:
+        raise ValueError(f"Dataset v4 failed validation: {audit['validation']}")
     config = {**config, "dataset_sha256": dataset_hash(dataset),
               "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     jobs = plan(cases, config)

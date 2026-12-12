@@ -254,7 +254,9 @@ def evaluate(dataset: Path, run: Path, pair_search: bool = False) -> dict:
     if dataset_hash(dataset) != config["dataset_sha256"]:
         raise ValueError("Dataset differs from the frozen run")
     cases = load_json(dataset)
-    audit_dataset(cases)
+    audit = audit_dataset(cases)
+    if not audit["passed"]:
+        raise ValueError(f"Dataset v4 failed validation: {audit['validation']}")
     jobs = plan(cases, config)
     case_lookup = {case["id"]: case for case in cases}
     raw = {}
