@@ -372,3 +372,16 @@ def test_tuple_shape_is_required_and_alone_is_tautological():
     assert validate_contract(task, contract("Length(ret) > 0"))["reason"] == "invalid_tuple_shape"
     mismatched = validate_contract(case({"pair": "Tuple[int, str]"}), contract("ret == 0"))
     assert mismatched["reason"] == "invalid_case"
+
+
+def test_v4_single_matches_pilot_prompts():
+    from experiments.synthetic.generate import prompt
+
+    pilot = Path(__file__).parents[1] / "experiments/synthetic/pilot"
+    tasks = json.loads((pilot / "dataset_v4_pilot.json").read_text())
+    lines = (pilot / "train_reasoning.jsonl").read_text().splitlines()
+    sources = ((task, channel) for task in tasks for channel in ("spec", "code"))
+    for (task, channel), line in zip(sources, lines, strict=True):
+        message = prompt(task, channel, 1)
+        assert message == json.loads(line)["prompt"][0]["content"]
+        assert "confidence" not in message and "reasoning" in message

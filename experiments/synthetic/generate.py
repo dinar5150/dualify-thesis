@@ -41,8 +41,8 @@ for a sequence element use Unit(typed_element) such as Unit(IntVal(3)).
 For a string character use Char('A'). Use ret on the left in return equalities.
 Preserve declared tuple lengths with explicit constraints if needed.
 Only bounded quantifiers: ForAll([i], Implies(And(0 <= i, i < Length(xs)), body))
-or Exists([i], And(0 <= i, i < Length(xs), body)). Use fresh binders.
-Each candidate must have domain_constraints (array), postcondition (one Boolean
+or Exists([i], And(0 <= i, i < Length(xs), body)). Use fresh binders."""
+V4_MULTI = """Each candidate must have domain_constraints (array), postcondition (one Boolean
 formula), and confidence (self-estimated number from 0 to 1). Do not invent
 input constraints. Return JSON only."""
 
@@ -70,7 +70,17 @@ def prompt(case: dict, channel: str, count: int) -> str:
             "exact": "Specify exactly one return value for each allowed input.",
             "property": "Specify the stated property, which may allow multiple return values.",
         }[kind]
-        rules = f"{V4_RULES}\n{target}"
+        if count == 1:
+            label = "Specification" if channel == "spec" else "Python implementation"
+            return (
+                f"{V4_RULES}\n{target}\n"
+                "Return JSON only with one object in the candidates array. The sole candidate "
+                "must contain domain_constraints (an array), postcondition (one Boolean "
+                "expression), and reasoning (one or two sentences explaining the contract from "
+                "this input). Do not invent input constraints."
+                f"\n\nSignature:\n{case['signature']}\n\n{label}:\n{source}"
+            )
+        rules = f"{V4_RULES}\n{V4_MULTI}\n{target}"
     return f"{rules}\n{instruction}\n\nSignature:\n{case['signature']}\n\nSource:\n{source}"
 
 
